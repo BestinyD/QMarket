@@ -35,7 +35,8 @@ function doPost(e) {
     const v = sh.getDataRange().getDisplayValues();
     let h = v.findIndex(r => r.some(c => String(c).trim() === 'ชื่อร้าน'));
     if (h < 0) return json_({ ok: false, error: 'ไม่พบหัวคอลัมน์ ชื่อร้าน' });
-    const H = v[h].map(x => String(x).trim());
+    // หัวคอลัมน์อาจแบ่งเป็นสองแถว (เซลล์ผสาน) จึงรวมแถวหัวกับแถวบน
+    const H = v[h].map((x, i) => String(x).trim() || (h > 0 ? String(v[h - 1][i]).trim() : ''));
     const C = name => H.indexOf(name);
     const ID = C('ลำดับที่'), NAME = C('ชื่อร้าน'), PROD = C('สินค้า Q');
 

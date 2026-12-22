@@ -287,13 +287,27 @@ const tambonOf=a=>{const m=String(a||'').match(/(?:ตำบล|ต\.)\s*([ก-�
 function fromValues(v){
   let h=0;while(h<v.length&&!v[h].some(c=>String(c).trim()==='ชื่อร้าน'))h++;
   if(h>=v.length)throw new Error('ไม่พบหัวคอลัมน์ ชื่อร้าน ในชีต');
-  const H=v[h].map(x=>String(x).trim()),col=n=>H.findIndex(x=>x===n),g=(r,n)=>{const i=col(n);return i<0?'':String(r[i]??'').trim()};
+  const H=v[h].map((x,i)=>String(x).trim()||(h>0?String(v[h-1][i]??'').trim():''));
+  /* หัวคอลัมน์บางช่องอาจว่าง (เช่น ลำดับที่ วันที่ พิกัด) จึงเดาจากค่าในคอลัมน์ */
+  const body=v.slice(h+1),vals=i=>body.map(r=>String(r[i]??'').trim()).filter(Boolean);
+  const named={};H.forEach((x,i)=>{if(x)named[x]=i});
+  const free=H.map((x,i)=>i).filter(i=>!H[i]&&vals(i).length);
+  const share=(i,f)=>{const a=vals(i);return a.length?a.filter(f).length/a.length:0};
+  const num=s=>/^-?\d+(\.\d+)?$/.test(s.replace(/,/g,''));
+  const pickCol=(key,test)=>{if(named[key]!=null)return;const i=free.find(i=>share(i,test)>.7);if(i!=null){named[key]=i;free.splice(free.indexOf(i),1)}};
+  const nameI=named['ชื่อร้าน'];
+  if(named['ลำดับที่']==null){const i=free.find(i=>i<nameI&&share(i,s=>/^\d{1,4}$/.test(s))>.7);if(i!=null){named['ลำดับที่']=i;free.splice(free.indexOf(i),1)}}
+  pickCol('ละติจูด',s=>num(s)&&Math.abs(+s)>=5&&Math.abs(+s)<30);
+  pickCol('ลองจิจูด',s=>num(s)&&+s>=90&&+s<=120);
+  const dateCols=free.filter(i=>share(i,s=>!!toDate(s))>.6).sort((a,b)=>a-b);
+  ['วันที่รับรอง/ติดตาม','วันที่รายงาน','วันที่หมดอายุ'].filter(k=>named[k]==null).forEach((k,j,arr)=>{const i=dateCols[dateCols.length-arr.length+j];if(i!=null)named[k]=i});
+  const g=(r,n)=>{const i=named[n];return i==null?'':String(r[i]??'').trim()};
   const out=[];let last=null,auto=1000;
-  for(const r of v.slice(h+1)){
+  for(const r of body){
     const name=g(r,'ชื่อร้าน'),idS=g(r,'ลำดับที่'),prods=g(r,'สินค้า Q').split(/[,\n;]+/).map(s=>s.trim()).filter(Boolean);
     if(!name){if(last&&!idS)last.products.push(...prods);continue}
     const lat=parseFloat(g(r,'ละติจูด'))||0,lon=parseFloat(g(r,'ลองจิจูด'))||0,addr=g(r,'ที่อยู่').replace(/^ที่อยู่\s*:\s*/,'');
-    last={id:parseInt(idS)||++auto,name,addr,tambon:tambonOf(addr),amp:ampOf(addr,lat,lon),phone:/^-*$/.test(g(r,'โทรศัพท์'))?'':g(r,'โทรศัพท์'),cert:g(r,'การรับรอง'),type:g(r,'ประเภท')||'อื่น ๆ',std:g(r,'มาตรฐาน'),agency:g(r,'หน่วยรับรอง'),source:/^-*$/.test(g(r,'แหล่งผลิต'))?'':g(r,'แหล่งผลิต'),certDate:toDate(g(r,'วันที่รับรอง/ติดตาม')),reportDate:toDate(g(r,'วันที่รายงาน')),expiry:toDate(g(r,'วันที่หมดอายุ')),lat,lon,products:prods};
+    last={id:parseInt(idS)||++auto,name,addr,tambon:tambonOf(addr),amp:ampOf(addr,lat,lon),phone:/^(-*|ไม่มี)$/.test(g(r,'โทรศัพท์'))?'':g(r,'โทรศัพท์'),cert:g(r,'การรับรอง'),type:g(r,'ประเภท')||'อื่น ๆ',std:g(r,'มาตรฐาน'),agency:g(r,'หน่วยรับรอง'),source:/^-*$/.test(g(r,'แหล่งผลิต'))?'':g(r,'แหล่งผลิต'),certDate:toDate(g(r,'วันที่รับรอง/ติดตาม')),reportDate:toDate(g(r,'วันที่รายงาน')),expiry:toDate(g(r,'วันที่หมดอายุ')),lat,lon,products:prods};
     out.push(last)}
   out.forEach(r=>r.geoAmp=geoAmp(r.lat,r.lon));
   return out}
