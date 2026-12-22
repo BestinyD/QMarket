@@ -24,7 +24,7 @@ html{scroll-padding-top:72px}
 .app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
 aside{background:var(--card);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{display:flex;gap:10px;align-items:center;margin-bottom:22px}
-.logo{width:44px;height:44px;flex:none}
+.logo{width:44px;height:44px;flex:none;border-radius:8px;background:#fff;object-fit:contain}
 .brand b{font-family:Kanit;font-size:19px;display:block;line-height:1.1}
 .brand small{color:var(--mute);font-size:13px}
 .navh{font-size:13px;color:var(--mute);margin:14px 6px 6px;display:flex;align-items:center;gap:8px}
@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px
 main{padding:20px;max-width:1300px;width:100%}
 .crumb{color:var(--mute);font-size:14px;margin-bottom:4px}
 h1{font-size:clamp(22px,3vw,30px);margin-bottom:18px}
-.editbar{display:none;background:light-dark(#fff7e0,#3a2e0c);border:1px solid var(--amber);border-radius:12px;padding:10px 14px;margin-bottom:16px;gap:10px;align-items:center;flex-wrap:wrap}
+.editbar{display:none!important;background:light-dark(#fff7e0,#3a2e0c);border:1px solid var(--amber);border-radius:12px;padding:10px 14px;margin-bottom:16px;gap:10px;align-items:center;flex-wrap:wrap}
 body.edit .editbar{display:flex}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -141,7 +141,7 @@ a{color:var(--blue)}
 .ph{display:flex;gap:8px;flex-wrap:wrap}.ph figure{margin:0;position:relative;width:88px;height:88px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.ph img{width:100%;height:100%;object-fit:cover}.ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:14px;line-height:28px;padding:0}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px}.gal img{flex:none;width:min(260px,72vw);height:190px;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--d0)}
 .nm{display:flex;gap:10px;align-items:center}.nm img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:var(--d0)}
-.src{margin:-10px 0 16px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.src[hidden]{display:none!important}.src{margin:-10px 0 16px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dotl{width:9px;height:9px;border-radius:50%;background:var(--amber);display:inline-block}.dotl.ok{background:var(--green)}.dotl.bad{background:var(--red)}
 .lnk{border:0;background:none;color:var(--blue);padding:4px;min-height:32px;text-decoration:underline}
 .err{color:var(--red);font-size:14px;min-height:1em;margin:8px 0 0}
@@ -155,7 +155,7 @@ a{color:var(--blue)}
 <div class="app">
 <aside id="aside" aria-label="เมนู">
   <div class="brand">
-    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#12a36b"/><circle cx="22" cy="21" r="10" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 26l7 8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+    <img class="logo" src="q-logo.jpg" alt="ตราสัญลักษณ์ Q">
     <div><b>สินค้า Q นครพนม</b><small>แหล่งสินค้าเกษตรปลอดภัย</small></div>
   </div>
   <div class="navh">หลัก</div>
@@ -177,7 +177,7 @@ a{color:var(--blue)}
 <main id="top">
   <div class="crumb">สินค้า Q › จังหวัดนครพนม</div>
   <h1>แผนที่แหล่งผลิตและจำหน่ายสินค้า Q จังหวัดนครพนม</h1>
-  <p class="src" id="src" role="status"></p>
+  <p class="src" id="src" role="status" hidden></p>
   <div class="editbar" role="status"><b>โหมดแก้ไข</b><span>การเพิ่ม แก้ หรือลบจะบันทึกลงชีตทันที</span><span class="sp"></span><button class="btn" id="disconnect">ยกเลิกการเชื่อมต่อ Apps Script</button><button class="btn" id="exitEdit">ออกจากโหมดแก้ไข</button></div>
   <section class="stats" aria-label="สรุป" id="stats"></section>
   <div class="grid">
@@ -445,7 +445,7 @@ $('#vF').addEventListener('click',e=>{if(e.target.closest('[data-ed],[data-del]'
 
 /* edit mode: writes go to the sheet through Apps Script */
 const setEdit=on=>{document.body.classList.toggle('edit',on);$('#editBtn .tx').textContent=on?'กำลังแก้ไข':'แก้ไขข้อมูล'};
-$('#editBtn').onclick=()=>{if(document.body.classList.contains('edit'))return setEdit(false);if(!SCRIPT_URL){$('#cUrl').value='';$('#dConnect').showModal();return}$('#lPin').value='';$('#lErr').textContent='';$('#dLogin').showModal()};
+$('#editBtn').onclick=()=>{if(document.body.classList.contains('edit')){pin='';return setEdit(false)}if(!SCRIPT_URL){$('#cUrl').value='';$('#dConnect').showModal();return}$('#lPin').value='';$('#lErr').textContent='';$('#dLogin').showModal()};
 $('#exitEdit').onclick=()=>{pin='';setEdit(false)};
 $('#disconnect').onclick=()=>{try{localStorage.removeItem(KEY+'-script')}catch(e){}SCRIPT_URL=APPS_SCRIPT_URL;pin='';setEdit(false);load()};
 async function post(body){const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pin})});const j=await r.json();if(!j.ok)throw new Error(j.error||'บันทึกไม่สำเร็จ');return j}
