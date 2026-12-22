@@ -138,6 +138,9 @@ dialog::backdrop{background:#0b1a2a88}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sec{font-weight:600;margin:6px 0 10px;color:var(--blue)}
 a{color:var(--blue)}
+.ph{display:flex;gap:8px;flex-wrap:wrap}.ph figure{margin:0;position:relative;width:88px;height:88px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.ph img{width:100%;height:100%;object-fit:cover}.ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:14px;line-height:28px;padding:0}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px}.gal img{flex:none;width:min(260px,72vw);height:190px;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--d0)}
+.nm{display:flex;gap:10px;align-items:center}.nm img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:var(--d0)}
 .src{margin:-10px 0 16px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dotl{width:9px;height:9px;border-radius:50%;background:var(--amber);display:inline-block}.dotl.ok{background:var(--green)}.dotl.bad{background:var(--red)}
 .lnk{border:0;background:none;color:var(--blue);padding:4px;min-height:32px;text-decoration:underline}
@@ -219,6 +222,7 @@ a{color:var(--blue)}
 <div class="f"><label for="fPaste">หรือวางลิงก์ Google Maps หรือพิกัด</label><input id="fPaste" placeholder="เช่น 17.40, 104.78"></div>
 <div class="sec">สินค้าและการรับรอง Q</div>
 <div class="f"><label for="fProducts">สินค้า Q (บรรทัดละรายการ)</label><textarea id="fProducts" rows="4"></textarea></div>
+<div class="f"><label for="fPhotos">รูปสินค้า (สูงสุด 4 รูป)</label><div class="ph" id="phEdit"></div><input id="fPhotos" type="file" accept="image/*" multiple><small style="color:var(--mute)">รูปจะถูกย่อขนาดก่อนอัปโหลด และเก็บไว้ใน Google Drive ของคุณ</small></div>
 <div class="two"><div class="f"><label for="fType">ประเภท</label><input id="fType" list="typeList"><datalist id="typeList"><option>ข้าว</option><option>ผลไม้</option><option>ผัก</option><option>สัตว์น้ำ</option><option>ปศุสัตว์</option><option>อาหารแปรรูป</option></datalist></div><div class="f"><label for="fStd">มาตรฐาน</label><input id="fStd" list="stdList"></div></div>
 <datalist id="stdList"><option>GAP</option><option>Organic</option><option>HACCP</option><option>GMP</option></datalist>
 <div class="two"><div class="f"><label for="fAgency">หน่วยรับรอง</label><input id="fAgency" list="agList"></div><div class="f"><label for="fCert">การตรวจ</label><select id="fCert"><option>ร้านใหม่</option><option>ร้านเก่า (ตรวจติดตาม)(คงเดิม)</option></select></div></div>
@@ -257,6 +261,7 @@ const GEO={"W": 600, "H": 921, "minx": 103.98173417839946, "maxy": 18.0239853565
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='qmarket-nkp-v1';
+const imgUrl=(u,w)=>{const m=String(u).match(/(?:[?&]id=|\/d\/)([\w-]{20,})/);return /drive\.google\.com/.test(u)&&m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w${w}`:u};
 const DIST=['เมืองนครพนม','ท่าอุเทน','ธาตุพนม','นาแก','นาทม','นาหว้า','บ้านแพง','ปลาปาก','โพนสวรรค์','เรณูนคร','วังยาง','ศรีสงคราม'];
 const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const MONF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -307,13 +312,13 @@ function fromValues(v){
     const name=g(r,'ชื่อร้าน'),idS=g(r,'ลำดับที่'),prods=g(r,'สินค้า Q').split(/[,\n;]+/).map(s=>s.trim()).filter(Boolean);
     if(!name){if(last&&!idS)last.products.push(...prods);continue}
     const lat=parseFloat(g(r,'ละติจูด'))||0,lon=parseFloat(g(r,'ลองจิจูด'))||0,addr=g(r,'ที่อยู่').replace(/^ที่อยู่\s*:\s*/,'');
-    last={id:parseInt(idS)||++auto,name,addr,tambon:tambonOf(addr),amp:ampOf(addr,lat,lon),phone:/^(-*|ไม่มี)$/.test(g(r,'โทรศัพท์'))?'':g(r,'โทรศัพท์'),cert:g(r,'การรับรอง'),type:g(r,'ประเภท')||'อื่น ๆ',std:g(r,'มาตรฐาน'),agency:g(r,'หน่วยรับรอง'),source:/^-*$/.test(g(r,'แหล่งผลิต'))?'':g(r,'แหล่งผลิต'),certDate:toDate(g(r,'วันที่รับรอง/ติดตาม')),reportDate:toDate(g(r,'วันที่รายงาน')),expiry:toDate(g(r,'วันที่หมดอายุ')),lat,lon,products:prods};
+    last={id:parseInt(idS)||++auto,name,addr,tambon:tambonOf(addr),amp:ampOf(addr,lat,lon),phone:/^(-*|ไม่มี)$/.test(g(r,'โทรศัพท์'))?'':g(r,'โทรศัพท์'),cert:g(r,'การรับรอง'),type:g(r,'ประเภท')||'อื่น ๆ',std:g(r,'มาตรฐาน'),agency:g(r,'หน่วยรับรอง'),source:/^-*$/.test(g(r,'แหล่งผลิต'))?'':g(r,'แหล่งผลิต'),certDate:toDate(g(r,'วันที่รับรอง/ติดตาม')),reportDate:toDate(g(r,'วันที่รายงาน')),expiry:toDate(g(r,'วันที่หมดอายุ')),lat,lon,products:prods,photos:g(r,'รูปสินค้า').split(/[\s,]+/).filter(u=>/^https:\/\//.test(u)).slice(0,4)};
     out.push(last)}
   out.forEach(r=>r.geoAmp=geoAmp(r.lat,r.lon));
   return out}
 
 let SCRIPT_URL=APPS_SCRIPT_URL;try{SCRIPT_URL=localStorage.getItem(KEY+'-script')||APPS_SCRIPT_URL}catch(e){}
-let rows=SNAPSHOT.map(r=>({...r,addr:r.addr||`ตำบล${r.tambon} อำเภอ${r.amp}`}));rows.forEach(r=>r.geoAmp=geoAmp(r.lat,r.lon));
+let rows=SNAPSHOT.map(r=>({photos:[],...r,addr:r.addr||`ตำบล${r.tambon} อำเภอ${r.amp}`}));rows.forEach(r=>r.geoAmp=geoAmp(r.lat,r.lon));
 let src='snapshot',via='',loadedAt=null,pin='';
 function showSrc(){const el=$('#src');
   if(src==='loading')el.innerHTML='<span class="dotl"></span>กำลังดึงข้อมูลจากชีต';
@@ -397,7 +402,7 @@ function render(){
     $('#dlist').innerHTML=`<li><button class="back" data-d="">‹ ทุกอำเภอ</button></li>`+L2.map(r=>`<li><button data-id="${r.id}"><div class="it"><span class="s" style="background:${ST[status(r)][1]}"></span><div>${esc(r.name)}<small>${esc(r.type)} · ${esc(r.products.slice(0,3).join(', '))}${r.products.length>3?' …':''}</small><small>หมดอายุ ${thd(r.expiry)}</small></div></div></button></li>`).join('')||'<li style="padding:12px;color:var(--mute)">ไม่มีรายการตามตัวกรองนี้</li>';}
   const T=list.slice().sort((a,b)=>(a.expiry||'9').localeCompare(b.expiry||'9')||a.id-b.id);
   $('#tSub').textContent=`${T.length} ราย เรียงตามวันหมดอายุ`;
-  $('#tbl tbody').innerHTML=T.map(r=>{const s=status(r);return`<tr data-id="${r.id}"><td>${esc(r.name)}<small>ลำดับที่ ${r.id}${r.phone?' · '+esc(r.phone):''}</small></td><td>${esc(r.amp||'-')}</td><td><span class="prod">${esc(r.products.join(', '))}</span></td><td>${esc(r.std)}<small>${esc(r.type)}</small></td><td>${thd(r.expiry)}</td><td>${certLbl(r.cert)}</td><td><span class="st ${s}">${s==='ok'?'รับรองอยู่':s==='near'?'ใกล้ครบอายุ':'หมดอายุ'}</span></td><td class="mg"><button data-ed="${r.id}">แก้ไข</button><button data-del="${r.id}">ลบ</button></td></tr>`}).join('')||'<tr><td colspan="8" style="color:var(--mute)">ไม่พบรายการ</td></tr>';
+  $('#tbl tbody').innerHTML=T.map(r=>{const s=status(r);return`<tr data-id="${r.id}"><td><div class="nm">${r.photos&&r.photos.length?`<img src="${esc(imgUrl(r.photos[0],200))}" alt="" loading="lazy">`:''}<div>${esc(r.name)}<small>ลำดับที่ ${r.id}${r.phone?' · '+esc(r.phone):''}</small></div></div></td><td>${esc(r.amp||'-')}</td><td><span class="prod">${esc(r.products.join(', '))}</span></td><td>${esc(r.std)}<small>${esc(r.type)}</small></td><td>${thd(r.expiry)}</td><td>${certLbl(r.cert)}</td><td><span class="st ${s}">${s==='ok'?'รับรองอยู่':s==='near'?'ใกล้ครบอายุ':'หมดอายุ'}</span></td><td class="mg"><button data-ed="${r.id}">แก้ไข</button><button data-del="${r.id}">ลบ</button></td></tr>`}).join('')||'<tr><td colspan="8" style="color:var(--mute)">ไม่พบรายการ</td></tr>';
   const wN=rows.filter(r=>status(r)==='near').sort((a,b)=>a.expiry.localeCompare(b.expiry)),wE=rows.filter(r=>status(r)==='exp').sort((a,b)=>a.expiry.localeCompare(b.expiry));
   $('#bellN').textContent=wN.length+wE.length;$('#bellN').style.display=wN.length+wE.length?'':'none';
   $('#bellPop').innerHTML=`<h4>ใกล้ครบอายุ · ${wN.length} ราย</h4>`+wN.map(r=>`<button data-id="${r.id}">${esc(r.name)}<small>หมดอายุ ${thd(r.expiry)} (อีก ${r._days} วัน)</small></button>`).join('')+`<h4 style="color:var(--red);margin-top:12px">หมดอายุแล้ว · ${wE.length} ราย</h4>`+wE.map(r=>`<button data-id="${r.id}">${esc(r.name)}<small>หมดอายุเมื่อ ${thd(r.expiry)}</small></button>`).join('');
@@ -430,7 +435,7 @@ function view(id){
   $('#vT').textContent=r.name;
   const loc=inProv(r)?`<a href="https://www.google.com/maps?q=${r.lat},${r.lon}" target="_blank" rel="noopener">เปิดใน Google Maps</a> <small style="color:var(--mute)">${r.lat}, ${r.lon}</small>`:`<span style="color:var(--red)">พิกัดในชีตอยู่นอกจังหวัด (${esc(r.lat)}, ${esc(r.lon)})</span>`;
   const left=r._days==null?'':s==='exp'?'หมดอายุแล้วเมื่อ '+thd(r.expiry):'หมดอายุ '+thd(r.expiry)+' (อีก '+r._days+' วัน)';
-  $('#vB').innerHTML=`<p style="margin:0 0 12px"><span class="st ${s}">${ST[s][0]}</span> ${left}</p>
+  $('#vB').innerHTML=(r.photos&&r.photos.length?`<div class="gal">${r.photos.map((u,i)=>`<img src="${esc(imgUrl(u,1000))}" alt="รูปสินค้า ${i+1} ของ ${esc(r.name)}" loading="lazy">`).join('')}</div>`:'')+`<p style="margin:0 0 12px"><span class="st ${s}">${ST[s][0]}</span> ${left}</p>
   <dl class="kv"><dt>ที่อยู่</dt><dd>${esc(r.addr||'-')}</dd><dt>อำเภอ</dt><dd>${esc(r.amp||'-')}</dd><dt>เบอร์โทร</dt><dd>${r.phone?`<a href="tel:${esc(r.phone.replace(/[^0-9+]/g,''))}">${esc(r.phone)}</a>`:'-'}</dd><dt>ประเภท</dt><dd>${esc(r.type)}</dd><dt>มาตรฐาน</dt><dd>${esc(r.std||'-')}</dd><dt>หน่วยรับรอง</dt><dd>${esc(r.agency||'-')}</dd><dt>แหล่งผลิต</dt><dd>${esc(r.source||'-')}</dd><dt>การตรวจ</dt><dd>${esc(r.cert||'-')}</dd><dt>วันที่รับรอง</dt><dd>${thd(r.certDate)}</dd>${r.reportDate?`<dt>วันที่รายงาน</dt><dd>${thd(r.reportDate)}</dd>`:''}<dt>ตำแหน่ง</dt><dd>${loc}</dd></dl>
   <div class="sec" style="margin-top:14px">สินค้า Q ${r.products.length} รายการ</div><div class="pl">${r.products.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`;
   $('#vF').innerHTML=(document.body.classList.contains('edit')?`<button class="btn" data-del="${r.id}">ลบ</button><button class="btn" data-ed="${r.id}">แก้ไข</button>`:'')+`<button class="btn p" data-close>ปิด</button>`;
@@ -452,13 +457,18 @@ let editing=null;
 const F=['Name','Addr','Phone','Source','Lat','Lon','Type','Std','Agency','Cert','CertDate','Expiry'];
 function openEdit(id){editing=id||null;const r=rows.find(x=>x.id===id)||{};$('#eT').textContent=id?'แก้ไขรายการ':'เพิ่มรายการ';$('#eErr').textContent='';
   const m={Name:r.name,Addr:r.addr,Phone:r.phone,Source:r.source,Lat:r.lat||'',Lon:r.lon||'',Type:r.type||'ข้าว',Std:r.std,Agency:r.agency,Cert:r.cert||'ร้านใหม่',CertDate:r.certDate,Expiry:r.expiry};
-  F.forEach(k=>$('#f'+k).value=m[k]??'');$('#fProducts').value=(r.products||[]).join('\n');$('#fPaste').value='';$('#dEdit').showModal()}
+  F.forEach(k=>$('#f'+k).value=m[k]??'');$('#fProducts').value=(r.products||[]).join('\n');$('#fPaste').value='';formPhotos=(r.photos||[]).map(url=>({url}));drawPhotos();$('#dEdit').showModal()}
+let formPhotos=[];
+function drawPhotos(){$('#phEdit').innerHTML=formPhotos.map((p,i)=>`<figure><img src="${esc(p.url?imgUrl(p.url,200):p.data)}" alt="รูปที่ ${i+1}"><button type="button" data-rmph="${i}" aria-label="ลบรูปที่ ${i+1}">✕</button></figure>`).join('');$('#fPhotos').disabled=formPhotos.length>=4}
+$('#phEdit').addEventListener('click',e=>{const b=e.target.closest('[data-rmph]');if(b){formPhotos.splice(+b.dataset.rmph,1);drawPhotos()}});
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>no(new Error('อ่านรูปไม่ได้'));im.src=u});
+$('#fPhotos').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,4-formPhotos.length);for(const f of fs){try{formPhotos.push({data:await shrink(f)})}catch(err){$('#eErr').textContent=err.message}}e.target.value='';drawPhotos()});
 $('#add1').onclick=$('#add2').onclick=()=>openEdit(0);
 $('#fPaste').addEventListener('input',e=>{const m=e.target.value.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);if(m){$('#fLat').value=m[1];$('#fLon').value=m[2]}});
 $('#fEdit').addEventListener('submit',async e=>{e.preventDefault();
   const v=k=>$('#f'+k).value.trim();let exp=v('Expiry');
   if(!exp&&v('CertDate')){const d=pd(v('CertDate'));exp=iso(d.getFullYear()+3,d.getMonth()+1,d.getDate())}
-  const rec={name:v('Name'),addr:v('Addr'),phone:v('Phone'),source:v('Source'),lat:v('Lat'),lon:v('Lon'),type:v('Type'),std:v('Std'),agency:v('Agency'),cert:v('Cert'),certDate:v('CertDate'),expiry:exp,products:$('#fProducts').value.split('\n').map(s=>s.trim()).filter(Boolean)};
+  const rec={photos:formPhotos.map(p=>p.url?{url:p.url}:{data:p.data}),name:v('Name'),addr:v('Addr'),phone:v('Phone'),source:v('Source'),lat:v('Lat'),lon:v('Lon'),type:v('Type'),std:v('Std'),agency:v('Agency'),cert:v('Cert'),certDate:v('CertDate'),expiry:exp,products:$('#fProducts').value.split('\n').map(s=>s.trim()).filter(Boolean)};
   const b=$('#fEdit button[type=submit]');b.disabled=true;$('#eErr').textContent='กำลังบันทึกลงชีต';
   try{await post(editing?{action:'update',id:editing,record:rec}:{action:'add',record:rec});$('#dEdit').close();await load()}catch(err){$('#eErr').textContent=err.message||'บันทึกไม่สำเร็จ'}finally{b.disabled=false}});
 let delId=null;
