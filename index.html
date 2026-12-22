@@ -139,6 +139,8 @@ dialog::backdrop{background:#0b1a2a88}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sec{font-weight:600;margin:6px 0 10px;color:var(--blue)}
 a{color:var(--blue)}
+.nophoto{border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mute);font-size:14px;margin:0 0 14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(520px,92vw);background:var(--red);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px #0003;display:none;z-index:100;font-size:15px}#toast.on{display:block}
 .ph{display:flex;gap:8px;flex-wrap:wrap}.ph figure{margin:0;position:relative;width:88px;height:88px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.ph img{width:100%;height:100%;object-fit:cover}.ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:14px;line-height:28px;padding:0}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px}.gal img{flex:none;width:min(260px,72vw);height:190px;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--d0)}
 .nm{display:flex;gap:10px;align-items:center}.nm img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:var(--d0)}
@@ -436,7 +438,7 @@ function view(id){
   $('#vT').textContent=r.name;
   const loc=inProv(r)?`<a href="https://www.google.com/maps?q=${r.lat},${r.lon}" target="_blank" rel="noopener">เปิดใน Google Maps</a> <small style="color:var(--mute)">${r.lat}, ${r.lon}</small>`:`<span style="color:var(--red)">พิกัดในชีตอยู่นอกจังหวัด (${esc(r.lat)}, ${esc(r.lon)})</span>`;
   const left=r._days==null?'':s==='exp'?'หมดอายุแล้วเมื่อ '+thd(r.expiry):'หมดอายุ '+thd(r.expiry)+' (อีก '+r._days+' วัน)';
-  $('#vB').innerHTML=(r.photos&&r.photos.length?`<div class="gal">${r.photos.map((u,i)=>`<img src="${esc(imgUrl(u,1000))}" alt="รูปสินค้า ${i+1} ของ ${esc(r.name)}" loading="lazy">`).join('')}</div>`:'')+`<p style="margin:0 0 12px"><span class="st ${s}">${ST[s][0]}</span> ${left}</p>
+  $('#vB').innerHTML=(r.photos&&r.photos.length?`<div class="gal">${r.photos.map((u,i)=>`<img src="${esc(imgUrl(u,1000))}" alt="รูปสินค้า ${i+1} ของ ${esc(r.name)}" loading="lazy">`).join('')}</div>`:`<div class="nophoto">ยังไม่มีรูปสินค้า${document.body.classList.contains('edit')?' กดแก้ไขเพื่อเพิ่มรูป':''}</div>`)+`<p style="margin:0 0 12px"><span class="st ${s}">${ST[s][0]}</span> ${left}</p>
   <dl class="kv"><dt>ที่อยู่</dt><dd>${esc(r.addr||'-')}</dd><dt>อำเภอ</dt><dd>${esc(r.amp||'-')}</dd><dt>เบอร์โทร</dt><dd>${r.phone?`<a href="tel:${esc(r.phone.replace(/[^0-9+]/g,''))}">${esc(r.phone)}</a>`:'-'}</dd><dt>ประเภท</dt><dd>${esc(r.type)}</dd><dt>มาตรฐาน</dt><dd>${esc(r.std||'-')}</dd><dt>หน่วยรับรอง</dt><dd>${esc(r.agency||'-')}</dd><dt>แหล่งผลิต</dt><dd>${esc(r.source||'-')}</dd><dt>การตรวจ</dt><dd>${esc(r.cert||'-')}</dd><dt>วันที่รับรอง</dt><dd>${thd(r.certDate)}</dd>${r.reportDate?`<dt>วันที่รายงาน</dt><dd>${thd(r.reportDate)}</dd>`:''}<dt>ตำแหน่ง</dt><dd>${loc}</dd></dl>
   <div class="sec" style="margin-top:14px">สินค้า Q ${r.products.length} รายการ</div><div class="pl">${r.products.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`;
   $('#vF').innerHTML=(document.body.classList.contains('edit')?`<button class="btn" data-del="${r.id}">ลบ</button><button class="btn" data-ed="${r.id}">แก้ไข</button>`:'')+`<button class="btn p" data-close>ปิด</button>`;
@@ -471,7 +473,10 @@ $('#fEdit').addEventListener('submit',async e=>{e.preventDefault();
   if(!exp&&v('CertDate')){const d=pd(v('CertDate'));exp=iso(d.getFullYear()+3,d.getMonth()+1,d.getDate())}
   const rec={photos:formPhotos.map(p=>p.url?{url:p.url}:{data:p.data}),name:v('Name'),addr:v('Addr'),phone:v('Phone'),source:v('Source'),lat:v('Lat'),lon:v('Lon'),type:v('Type'),std:v('Std'),agency:v('Agency'),cert:v('Cert'),certDate:v('CertDate'),expiry:exp,products:$('#fProducts').value.split('\n').map(s=>s.trim()).filter(Boolean)};
   const b=$('#fEdit button[type=submit]');b.disabled=true;$('#eErr').textContent='กำลังบันทึกลงชีต';
-  try{await post(editing?{action:'update',id:editing,record:rec}:{action:'add',record:rec});$('#dEdit').close();await load()}catch(err){$('#eErr').textContent=err.message||'บันทึกไม่สำเร็จ'}finally{b.disabled=false}});
+  try{const res=await post(editing?{action:'update',id:editing,record:rec}:{action:'add',record:rec});$('#dEdit').close();await load();
+    const id=editing||res.id,saved=rows.find(x=>x.id===id);
+    if(rec.photos.length&&saved&&!saved.photos.length)toast('บันทึกข้อมูลแล้ว แต่รูปไม่ถูกบันทึกลงชีต Apps Script ในชีตอาจยังไม่มีส่วนจัดการรูป');}catch(err){$('#eErr').textContent=err.message||'บันทึกไม่สำเร็จ'}finally{b.disabled=false}});
+function toast(m){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','alert');document.body.appendChild(el)}el.textContent=m;el.className='on';clearTimeout(el._t);el._t=setTimeout(()=>el.className='',9000)}
 let delId=null;
 function askDel(id){delId=id;const r=rows.find(x=>x.id===id);$('#delB').textContent=r?r.name:'';$('#delErr').textContent='';$('#dDel').showModal()}
 $('#delOk').onclick=async()=>{$('#delErr').textContent='กำลังลบจากชีต';try{await post({action:'delete',id:delId});$('#dDel').close();await load()}catch(err){$('#delErr').textContent=err.message||'ลบไม่สำเร็จ'}};
