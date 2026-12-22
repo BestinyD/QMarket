@@ -322,13 +322,13 @@ function fromValues(v){
 
 let SCRIPT_URL=APPS_SCRIPT_URL;try{SCRIPT_URL=localStorage.getItem(KEY+'-script')||APPS_SCRIPT_URL}catch(e){}
 let rows=SNAPSHOT.map(r=>({photos:[],...r,addr:r.addr||`ตำบล${r.tambon} อำเภอ${r.amp}`}));rows.forEach(r=>r.geoAmp=geoAmp(r.lat,r.lon));
-let src='snapshot',via='',loadedAt=null,pin='';
+let src='snapshot',via='',loadedAt=null,pin='',scriptVersion='';
 function showSrc(){const el=$('#src');
   if(src==='loading')el.innerHTML='<span class="dotl"></span>กำลังดึงข้อมูลจากชีต';
   else if(src==='live')el.innerHTML=`<span class="dotl ok"></span>ข้อมูลสดจากชีต${via==='script'?' ผ่าน Apps Script':''} อัปเดตเมื่อ ${loadedAt.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น. <button class="lnk" id="reload">โหลดใหม่</button>`;
   else el.innerHTML=`<span class="dotl bad"></span>ดึงข้อมูลจากชีตไม่สำเร็จ จึงแสดงข้อมูลสำรองวันที่ 22 ธ.ค. 2569 <button class="lnk" id="reload">ลองใหม่</button>`;}
 async function load(){src='loading';showSrc();
-  const viaScript=async()=>{const r=await fetch(SCRIPT_URL+(SCRIPT_URL.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||'อ่านชีตไม่ได้');return j.values};
+  const viaScript=async()=>{const r=await fetch(SCRIPT_URL+(SCRIPT_URL.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||'อ่านชีตไม่ได้');scriptVersion=j.version||'';return j.values};
   const viaGviz=async()=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&gid=${SHEET_GID}&t=${Date.now()}`);if(!r.ok)throw new Error('HTTP '+r.status);return parseCSV(await r.text())};
   const tries=SCRIPT_URL?[['script',viaScript],['gviz',viaGviz]]:[['gviz',viaGviz]];
   src='snapshot';
@@ -455,7 +455,7 @@ async function post(body){const r=await fetch(SCRIPT_URL,{method:'POST',headers:
 $('#fConnect').addEventListener('submit',e=>{e.preventDefault();const u=$('#cUrl').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){$('#cErr').textContent='ใส่ URL ที่ลงท้ายด้วย /exec จาก Apps Script';return}
   SCRIPT_URL=u;try{localStorage.setItem(KEY+'-script',u)}catch(e){}$('#dConnect').close();load();$('#lPin').value='';$('#lErr').textContent='';$('#dLogin').showModal()});
 $('#fLogin').addEventListener('submit',async e=>{e.preventDefault();pin=$('#lPin').value;$('#lErr').textContent='กำลังตรวจรหัส';
-  try{await post({action:'login'});$('#dLogin').close();setEdit(true)}catch(err){pin='';$('#lErr').textContent=err.message||'เชื่อมต่อไม่สำเร็จ'}});
+  try{await post({action:'login'});$('#dLogin').close();setEdit(true);if(via==='script'&&!scriptVersion)toast('Apps Script ในชีตยังเป็นรุ่นเก่า บันทึกรูปไม่ได้ ต้องวางโค้ดใหม่แล้วทำให้ใช้งานได้เป็นเวอร์ชันใหม่')}catch(err){pin='';$('#lErr').textContent=err.message||'เชื่อมต่อไม่สำเร็จ'}});
 let editing=null;
 const F=['Name','Addr','Phone','Source','Lat','Lon','Type','Std','Agency','Cert','CertDate','Expiry'];
 function openEdit(id){editing=id||null;const r=rows.find(x=>x.id===id)||{};$('#eT').textContent=id?'แก้ไขรายการ':'เพิ่มรายการ';$('#eErr').textContent='';

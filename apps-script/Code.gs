@@ -5,6 +5,7 @@
  * Deploy > New deployment > Web app: Execute as = Me, Who has access = Anyone
  */
 const SHEET_GID = 0;
+const VERSION = '2026-12-22-photos';
 const PHOTO_FOLDER = 'QMarket รูปสินค้า';
 
 // เก็บรูปที่อัปโหลดไว้ในโฟลเดอร์ Drive และเปิดให้ทุกคนที่มีลิงก์ดูได้
@@ -30,9 +31,15 @@ function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
+// กด เรียกใช้ ที่ฟังก์ชันนี้หนึ่งครั้งใน Apps Script เพื่ออนุญาตให้ใช้ Drive สำหรับเก็บรูป
+function authorize() {
+  folder_();
+  Logger.log('อนุญาตแล้ว');
+}
+
 // อ่านข้อมูลทั้งชีต (ค่าตามที่เห็นในเซลล์)
 function doGet() {
-  return json_({ ok: true, values: sheet_().getDataRange().getDisplayValues() });
+  return json_({ ok: true, version: VERSION, values: sheet_().getDataRange().getDisplayValues() });
 }
 
 // เพิ่ม แก้ ลบ ต้องส่งรหัส ADMIN_PIN มาด้วยทุกครั้ง
@@ -47,6 +54,16 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
+    return handle_(b);
+  } catch (err) {
+    return json_({ ok: false, error: String(err && err.message || err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handle_(b) {
+  {
     const sh = sheet_();
     const v = sh.getDataRange().getDisplayValues();
     let h = v.findIndex(r => r.some(c => String(c).trim() === 'ชื่อร้าน'));
@@ -68,6 +85,9 @@ function doPost(e) {
     const toDate = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : ''; };
     const write = (rowIndex, r) => {
       const set = (name, val) => { const c = C(name); if (c >= 0) sh.getRange(rowIndex + 1, c + 1).setValue(val); };
+      // บันทึกรูปลง Drive ก่อน ถ้าพลาดจะได้ไม่บันทึกข้อมูลไปครึ่งเดียว
+      const urls = r.photos ? r.photos.slice(0, 4).map((p, i) => p.url ? String(p.url) : savePhoto_(p.data, (r.name || 'รูป') + ' ' + (i + 1))) : null;
+      if (urls) set('รูปสินค้า', urls.join('\n'));
       set('ชื่อร้าน', r.name || '');
       set('ที่อยู่', r.addr || '');
       set('โทรศัพท์', r.phone || '-');
@@ -81,10 +101,6 @@ function doPost(e) {
       set('วันที่หมดอายุ', toDate(r.expiry));
       set('ละติจูด', r.lat === '' ? '' : Number(r.lat));
       set('ลองจิจูด', r.lon === '' ? '' : Number(r.lon));
-      if (r.photos) {
-        const urls = r.photos.slice(0, 4).map((p, i) => p.url ? String(p.url) : savePhoto_(p.data, (r.name || 'รูป') + ' ' + (i + 1)));
-        set('รูปสินค้า', urls.join('\n'));
-      }
     };
 
     const wantsPhotos = b.record && b.record.photos && b.record.photos.length;
@@ -111,7 +127,5 @@ function doPost(e) {
       return json_({ ok: true });
     }
     return json_({ ok: false, error: 'ไม่รู้จักคำสั่ง' });
-  } finally {
-    lock.releaseLock();
   }
 }
