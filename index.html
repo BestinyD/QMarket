@@ -386,7 +386,7 @@ const useL=()=>mode==='real'&&!useG()&&!lmFailed;
 function loadLeaflet(){if(lmLoading)return lmLoading;lmLoading=new Promise((ok,no)=>{const base='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';const css=document.createElement('link');css.rel='stylesheet';css.href=base+'leaflet.min.css';document.head.appendChild(css);const sc=document.createElement('script');sc.src=base+'leaflet.min.js';sc.onload=()=>ok();sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc)});return lmLoading}
 async function drawLmap(list){
   try{await loadLeaflet()}catch(e){lmFailed=true;return render()}
-  if(!lm){lm=L.map('lmap',{zoomControl:true});
+  if(!lm){lm=L.map('lmap',{zoomControl:false});L.control.zoom({position:'topright'}).addTo(lm);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(lm);
     const all=[];for(const p of geoPolys)for(const r of p.rings){const path=r.map(([x,y])=>{const q=unproj(x,y);return[q.lat,q.lng]});all.push(...path);L.polygon(path,{color:'#0b8fd6',weight:1.2,opacity:.7,fillOpacity:.04,interactive:false}).addTo(lm)}
     lm.fitBounds(L.latLngBounds(all));lmLayer=L.layerGroup().addTo(lm)}
