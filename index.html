@@ -77,6 +77,7 @@ body.edit .editbar{display:flex}
 .seg button[aria-pressed=true]{background:var(--blueSoft);color:var(--blue)}
 .zoom{position:absolute;right:24px;top:24px;z-index:2;display:flex;flex-direction:column;gap:8px}
 .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:13px;color:var(--mute);white-space:nowrap}
+#gmap{position:absolute;inset:12px;border-radius:12px;overflow:hidden;z-index:1}#gmap[hidden]{display:none}
 #map{width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #map path.dist{stroke:var(--card);stroke-width:1.4;cursor:pointer;transition:fill .2s}
 #map path.dist:hover{filter:brightness(.95)}
@@ -191,6 +192,7 @@ a{color:var(--blue)}
         <div class="seg" role="group" aria-label="รูปแบบแผนที่"><button id="mDist" aria-pressed="true">แผนที่อำเภอ</button><button id="mReal" aria-pressed="false">แผนที่จริง</button></div>
         <div class="zoom"><button class="ib" id="zin" aria-label="ซูมเข้า">+</button><button class="ib" id="zout" aria-label="ซูมออก">−</button></div>
         <svg id="map" role="img" aria-label="แผนที่อำเภอในจังหวัดนครพนม แสดงจำนวนแหล่งสินค้า Q"></svg>
+        <div id="gmap" hidden></div>
         <div class="hint" id="hint">แตะที่อำเภอเพื่อดูรายชื่อ</div>
       </div>
       <div class="legend" id="legend"></div>
@@ -250,6 +252,7 @@ a{color:var(--blue)}
 
 <dialog id="dDel"><div class="dh"><h3>ลบรายการนี้?</h3></div><div class="db"><p id="delB" style="margin:0"></p><p class="err" id="delErr" role="alert"></p></div><div class="df"><button class="btn" data-close>ยกเลิก</button><button class="btn d" id="delOk">ลบรายการ</button></div></dialog>
 
+<script src="config.js"></script>
 <script>
 /* ตั้งค่า: SHEET_ID คือรหัสชีต ส่วน APPS_SCRIPT_URL ใส่ URL /exec ของ Apps Script เพื่อเปิดการแก้ไขลงชีต */
 const SHEET_ID='1ZvJQ7uLlDVk48q052ED32Uml0npg5DMxsAWqpGDKqgY';
@@ -360,7 +363,25 @@ addEventListener('pointerup',()=>{setTimeout(()=>drag=null,0)});
 svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();const sc=Math.max(vb.w/r.width,vb.h/r.height);const ox=(r.width-vb.w/sc)/2,oy=(r.height-vb.h/sc)/2;zoom(e.deltaY<0?.85:1/.85,vb.x+(e.clientX-r.left-ox)*sc,vb.y+(e.clientY-r.top-oy)*sc)},{passive:false});
 const clicked=()=>!(drag&&drag.moved);
 
+const MAPS_KEY=String((window.QMARKET_CONFIG&&window.QMARKET_CONFIG.MAPS_API_KEY)||'').trim();
+let gm=null,gmLoading=null,gmMarkers=[],gmFailed=false;
+const HEX={ok:'#12a36b',near:'#e3a008',exp:'#e0405a'};
+const unproj=(x,y)=>({lat:GEO.maxy-(y-GEO.pad)/GEO.s,lng:(x-GEO.pad)/(GEO.k*GEO.s)+GEO.minx});
+const useG=()=>mode==='real'&&!!MAPS_KEY&&!gmFailed;
+function gmFail(){if(gmFailed)return;gmFailed=true;toast('ใช้ Google Maps ไม่ได้ ตรวจ API key ในไฟล์ config.js จึงแสดงแผนที่แบบเดิมแทน');render()}
+function loadGmaps(){if(gmLoading)return gmLoading;gmLoading=new Promise((ok,no)=>{window.__qmGmReady=ok;window.gm_authFailure=gmFail;const sc=document.createElement('script');sc.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(MAPS_KEY)}&callback=__qmGmReady&language=th&region=TH&v=weekly`;sc.async=true;sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc)});return gmLoading}
+async function drawGmap(list){
+  try{await loadGmaps()}catch(e){return gmFail()}
+  if(!gm){gm=new google.maps.Map($('#gmap'),{center:{lat:17.4,lng:104.45},zoom:9,streetViewControl:false,gestureHandling:'greedy'});
+    const b=new google.maps.LatLngBounds();
+    for(const p of geoPolys)for(const r of p.rings){const path=r.map(([x,y])=>unproj(x,y));path.forEach(q=>b.extend(q));new google.maps.Polygon({map:gm,paths:path,strokeColor:'#0b8fd6',strokeOpacity:.7,strokeWeight:1.2,fillColor:'#0b8fd6',fillOpacity:.04,clickable:false})}
+    gm.fitBounds(b)}
+  gmMarkers.forEach(m=>m.setMap(null));const seen={};
+  gmMarkers=list.filter(inProv).map(r=>{const key=r.lat.toFixed(4)+','+r.lon.toFixed(4),i=seen[key]=(seen[key]||0)+1,a=i*2.4,d=i>1?.0006*(1+i*.4):0;
+    const m=new google.maps.Marker({map:gm,position:{lat:r.lat+Math.sin(a)*d,lng:r.lon+Math.cos(a)*d},title:r.name,icon:{path:google.maps.SymbolPath.CIRCLE,scale:7,fillColor:HEX[status(r)],fillOpacity:1,strokeColor:'#ffffff',strokeWeight:2}});
+    m.addListener('click',()=>view(r.id));return m})}
 function drawMap(list){
+  const g=useG();$('#gmap').hidden=!g;svg.style.visibility=g?'hidden':'';$('.zoom').style.display=g?'none':'';if(g)drawGmap(list);
   const cnt={};list.forEach(r=>cnt[r.amp]=(cnt[r.amp]||0)+1);
   const fill=n=>n?n===1?'var(--d1)':n===2?'var(--d2)':'var(--d3)':'var(--d0)';
   let h='';
