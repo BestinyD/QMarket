@@ -33,7 +33,11 @@ function json_(o) {
 
 // กด เรียกใช้ ที่ฟังก์ชันนี้หนึ่งครั้งใน Apps Script เพื่ออนุญาตให้ใช้ Drive สำหรับเก็บรูป
 function authorize() {
-  Logger.log('โฟลเดอร์รูป: ' + folder_().getName());
+  // สร้างไฟล์ทดสอบแล้วลบทิ้ง เพื่อให้ Google ขอสิทธิ์สร้างไฟล์ใน Drive ครบ
+  const f = folder_().createFile('ทดสอบสิทธิ์.txt', 'ok');
+  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  f.setTrashed(true);
+  Logger.log('อนุญาตแล้ว โฟลเดอร์รูป: ' + folder_().getName());
 }
 
 // อ่านข้อมูลทั้งชีต (ค่าตามที่เห็นในเซลล์)
