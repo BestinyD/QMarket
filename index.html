@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แผนที่แหล่งสินค้า Q จังหวัดนครพนม</title>
+<meta name="claude:search" content="แผนที่แหล่งผลิตและจำหน่ายสินค้า Q จังหวัดนครพนม แยกตามอำเภอ พร้อมแผนที่อำเภอแบบระบายสีตามจำนวน แผนที่ตามพิกัดจริง ตารางรายชื่อ และสถานะวันหมดอายุการรับรอง. ผู้ใช้ค้นหาชื่อหรือสินค้า กรองตามประเภทสินค้า แตะอำเภอเพื่อดูรายชื่อ และเปิดดูรายละเอียดแต่ละราย. หน้าตาเป็นแดชบอร์ดสีขาวมีแถบเมนูด้านซ้าย การ์ดสรุป และแผนที่ตรงกลาง คล้ายระบบแผนที่ร้านอาหาร Q.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fb,#0e141b);--card:light-dark(#fff,#16202b);--ink:light-dark(#1b2430,#e6edf5);--mute:light-dark(#66758a,#93a3b7);--line:light-dark(#e3e9f0,#26323f);
+--blue:#0b8fd6;--blueSoft:light-dark(#e3f3fc,#123447);--green:#12a36b;--amber:#e3a008;--red:#e0405a;
+--d0:light-dark(#e8edf2,#25303c);--d1:light-dark(#cdebfa,#16405a);--d2:light-dark(#8fd0f2,#1b6690);--d3:light-dark(#3aa9e0,#2b8fcc);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+html{scroll-padding-top:72px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:22px}
+.logo{width:44px;height:44px;flex:none}
+.brand b{font-family:Kanit;font-size:19px;display:block;line-height:1.1}
+.brand small{color:var(--mute);font-size:13px}
+.navh{font-size:13px;color:var(--mute);margin:14px 6px 6px;display:flex;align-items:center;gap:8px}
+.navh::after{content:"";flex:1;border-top:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px;text-align:start;min-height:44px}
+.nav:hover,.nav.on{background:var(--blueSoft);color:var(--blue)}
+.nav .n{margin-inline-start:auto;font-size:13px;background:light-dark(#fde8ec,#3a1d25);color:var(--red);border-radius:8px;padding:0 8px}
+.nav .n.z{background:var(--d0);color:var(--mute)}
+.pin{width:16px;height:16px;flex:none;color:var(--mute)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ib{height:44px;min-width:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;position:relative;font-size:15px}
+.ib svg{width:20px;height:20px}
+.menu{display:none}
+.search{flex:1;max-width:420px;position:relative}
+.search input{width:100%;height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px 0 38px;font-size:16px}
+.search svg{position:absolute;left:12px;top:12px;width:20px;height:20px;color:var(--mute)}
+.sp{flex:1}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:12px;border-radius:9px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
+.pop{position:absolute;right:0;top:52px;width:min(340px,88vw);max-height:70vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0002;padding:8px;display:none;text-align:start}
+.pop.on{display:block}
+.pop h4{margin:6px 8px;font-size:15px}
+.pop button{display:block;width:100%;border:0;background:none;text-align:start;padding:8px;border-radius:8px}
+.pop button:hover{background:var(--blueSoft)}
+.pop small{color:var(--mute);display:block}
+main{padding:20px;max-width:1300px;width:100%}
+.crumb{color:var(--mute);font-size:14px;margin-bottom:4px}
+h1{font-size:clamp(22px,3vw,30px);margin-bottom:18px}
+.editbar{display:none;background:light-dark(#fff7e0,#3a2e0c);border:1px solid var(--amber);border-radius:12px;padding:10px 14px;margin-bottom:16px;gap:10px;align-items:center;flex-wrap:wrap}
+body.edit .editbar{display:flex}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .t{display:flex;justify-content:space-between;align-items:center;font-size:15px;gap:6px}
+.tag{font-size:12px;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.stat .v{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 10px}
+.stat strong{font-family:Kanit;font-size:30px;font-weight:500}
+.stat .v span{color:var(--mute);font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--d0);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ch{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ch h2{font-size:18px}.ch p{margin:0;color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 14px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--blueSoft)}
+.mapwrap{position:relative;padding:12px;height:min(78vh,760px);min-height:460px}
+.seg{position:absolute;left:24px;top:24px;z-index:2;display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 14px;min-height:42px;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blueSoft);color:var(--blue)}
+.zoom{position:absolute;right:24px;top:24px;z-index:2;display:flex;flex-direction:column;gap:8px}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:13px;color:var(--mute);white-space:nowrap}
+#map{width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#map path.dist{stroke:var(--card);stroke-width:1.4;cursor:pointer;transition:fill .2s}
+#map path.dist:hover{filter:brightness(.95)}
+#map path.dist.sel{stroke:var(--blue);stroke-width:3}
+#map .lbl{font:500 13px "IBM Plex Sans Thai",sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+#map .cnt{pointer-events:none}
+#map .cnt circle{fill:var(--red)}#map .cnt text{fill:#fff;font:600 12px Kanit,sans-serif;text-anchor:middle}
+#map .dot{cursor:pointer;stroke:#fff;stroke-width:1.6}
+#map .river{fill:none;stroke:#6cc4ef;stroke-width:5;stroke-linejoin:round;opacity:.6}
+#map .note{font:13px "IBM Plex Sans Thai";fill:var(--mute)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.legend i.c{border-radius:50%}
+.side{position:sticky;top:84px}
+.dlist{list-style:none;margin:0;padding:8px 10px;max-height:min(70vh,720px);overflow-y:auto}
+.dlist button{width:100%;border:0;background:none;text-align:start;padding:10px 8px;border-radius:10px;min-height:44px}
+.dlist button:hover:not(:disabled){background:var(--blueSoft)}
+.dlist button:disabled{color:var(--mute);cursor:default}
+.dl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.dl b{font-weight:500}.dl span{color:var(--mute);font-size:14px}
+.back{border:0;background:none;color:var(--blue);padding:6px 0;min-height:40px}
+.it{display:flex;gap:10px;align-items:flex-start}
+.it .s{width:10px;height:10px;border-radius:50%;margin-top:8px;flex:none}
+.it small{display:block;color:var(--mute);font-size:13px}
+.tablecard{margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px;background:light-dark(#f8fafc,#1a2531)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--blueSoft)}
+td small{color:var(--mute);display:block;font-size:13px}
+.st{display:inline-block;border-radius:7px;padding:1px 9px;font-size:13px;white-space:nowrap}
+.ok{background:light-dark(#dcf5ea,#123a2a);color:var(--green)}
+.near{background:light-dark(#fdf1d3,#3a2e0c);color:light-dark(#a46f00,#f0c04c)}
+.exp{background:light-dark(#fde3e8,#3d1a22);color:var(--red)}
+.mg{display:none}body.edit .mg{display:table-cell}
+.mg button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:36px;padding:0 10px;font-size:14px;margin:2px}
+.prod{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:340px}
+.addbtn{display:none}body.edit .addbtn{display:inline-flex}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 16px}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+details.check{margin-top:18px;padding:14px 18px}
+details.check summary{cursor:pointer;font-weight:500}
+details.check li{margin:4px 0;font-size:15px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 0 10px}
+dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--ink);width:min(560px,94vw);max-height:90vh;box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#0b1a2a88}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);gap:10px}
+.dh h3{font-size:19px}
+.db{padding:16px 20px;overflow-y:auto;max-height:calc(90vh - 140px)}
+.df{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pl span{background:var(--blueSoft);color:var(--blue);border-radius:7px;padding:2px 9px;font-size:14px}
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f label{font-size:14px;color:var(--mute)}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:9px;min-height:44px;padding:8px 10px;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sec{font-weight:600;margin:6px 0 10px;color:var(--blue)}
+a{color:var(--blue)}
+.src{margin:-10px 0 16px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dotl{width:9px;height:9px;border-radius:50%;background:var(--amber);display:inline-block}.dotl.ok{background:var(--green)}.dotl.bad{background:var(--red)}
+.lnk{border:0;background:none;color:var(--blue);padding:4px;min-height:32px;text-decoration:underline}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:8px 0 0}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:fixed;z-index:40;left:0;top:0;width:270px;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0003}body.nav-open aside{transform:none}.menu{display:inline-flex}main{padding:14px}header{padding:10px 14px}.fy{display:none}.mapwrap{height:68vh;min-height:420px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stats{gap:10px}.stat{padding:12px}.stat strong{font-size:24px}.ib .tx{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside id="aside" aria-label="เมนู">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#12a36b"/><circle cx="22" cy="21" r="10" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 26l7 8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+    <div><b>สินค้า Q นครพนม</b><small>แหล่งสินค้าเกษตรปลอดภัย</small></div>
+  </div>
+  <div class="navh">หลัก</div>
+  <a class="nav on" href="#top" id="navMap"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>แผนที่แหล่งสินค้า Q</a>
+  <a class="nav" href="#all" id="navAll"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M10 20v-6h4v6"/></svg>รายชื่อทั้งหมด<span class="n" id="navCount"></span></a>
+  <div class="navh">อำเภอ</div>
+  <div id="navDist"></div>
+</aside>
+<div>
+<header>
+  <button class="ib menu" id="menuBtn" aria-label="เปิดหรือปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="ค้นหาชื่อร้าน ฟาร์ม หรือสินค้า" aria-label="ค้นหาชื่อร้าน ฟาร์ม หรือสินค้า"></div>
+  <div class="sp"></div>
+  <span class="ib fy" id="fy"></span>
+  <button class="ib" id="editBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span class="tx">แก้ไขข้อมูล</span></button>
+  <div style="position:relative"><button class="ib" id="bell" aria-label="รายการที่ใกล้ครบอายุและหมดอายุ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span class="badge" id="bellN"></span></button><div class="pop" id="bellPop"></div></div>
+  <button class="ib" id="fsBtn" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
+<main id="top">
+  <div class="crumb">สินค้า Q › จังหวัดนครพนม</div>
+  <h1>แผนที่แหล่งผลิตและจำหน่ายสินค้า Q จังหวัดนครพนม</h1>
+  <p class="src" id="src" role="status"></p>
+  <div class="editbar" role="status"><b>โหมดแก้ไข</b><span>การเพิ่ม แก้ หรือลบจะบันทึกลงชีตทันที</span><span class="sp"></span><button class="btn" id="disconnect">ยกเลิกการเชื่อมต่อ Apps Script</button><button class="btn" id="exitEdit">ออกจากโหมดแก้ไข</button></div>
+  <section class="stats" aria-label="สรุป" id="stats"></section>
+  <div class="grid">
+    <section class="card">
+      <div class="ch"><div><h2>จังหวัดนครพนม</h2><p>แตะอำเภอเพื่อดูรายชื่อ</p></div><button class="btn p addbtn" id="add1">+ เพิ่มรายการ</button></div>
+      <div class="chips" role="group" aria-label="กรองตามประเภทสินค้า" id="chips"></div>
+      <div class="mapwrap">
+        <div class="seg" role="group" aria-label="รูปแบบแผนที่"><button id="mDist" aria-pressed="true">แผนที่อำเภอ</button><button id="mReal" aria-pressed="false">แผนที่จริง</button></div>
+        <div class="zoom"><button class="ib" id="zin" aria-label="ซูมเข้า">+</button><button class="ib" id="zout" aria-label="ซูมออก">−</button></div>
+        <svg id="map" role="img" aria-label="แผนที่อำเภอในจังหวัดนครพนม แสดงจำนวนแหล่งสินค้า Q"></svg>
+        <div class="hint" id="hint">แตะที่อำเภอเพื่อดูรายชื่อ</div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="card side" aria-label="แยกตามอำเภอ">
+      <div class="ch"><div><h2 id="sideT">แยกตามอำเภอ</h2><p id="sideS">เลือกอำเภอเพื่อดูรายชื่อ</p></div></div>
+      <ul class="dlist" id="dlist"></ul>
+    </section>
+  </div>
+  <section class="card tablecard" id="all">
+    <div class="ch"><div><h2>รายชื่อแหล่งสินค้า Q ทั้งหมด</h2><p id="tSub"></p></div><button class="btn p addbtn" id="add2">+ เพิ่มรายการ</button></div>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>ชื่อ</th><th>อำเภอ</th><th>สินค้า Q</th><th>มาตรฐาน</th><th>วันหมดอายุ</th><th>การตรวจ</th><th>สถานะ</th><th class="mg">จัดการ</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <details class="card check"><summary>ข้อมูลในชีตที่ควรตรวจ<span id="chkN"></span></summary><ul id="checks"></ul></details>
+  <footer id="foot"></footer>
+</main>
+</div>
+</div>
+
+<dialog id="dView"><div class="dh"><h3 id="vT"></h3><button class="ib" data-close aria-label="ปิด">✕</button></div><div class="db" id="vB"></div><div class="df" id="vF"></div></dialog>
+
+<dialog id="dEdit"><form id="fEdit" method="dialog">
+<div class="dh"><h3 id="eT">เพิ่มรายการ</h3><button class="ib" type="button" data-close aria-label="ปิด">✕</button></div>
+<div class="db">
+<div class="sec">ข้อมูลร้านหรือแหล่งผลิต</div>
+<div class="f"><label for="fName">ชื่อ *</label><input id="fName" required></div>
+<div class="f"><label for="fAddr">ที่อยู่ * (ใส่ตำบลและอำเภอ)</label><textarea id="fAddr" rows="2" required placeholder="เช่น 12 หมู่ 3 ตำบลอาจสามารถ อำเภอเมืองนครพนม นครพนม 48000"></textarea></div>
+<div class="two"><div class="f"><label for="fPhone">เบอร์โทร</label><input id="fPhone" inputmode="tel"></div><div class="f"><label for="fSource">แหล่งผลิต</label><input id="fSource" list="srcList"></div></div>
+<datalist id="srcList"><option>ผลิตเอง</option><option>ผลิตเองและสมาชิกในกลุ่ม</option><option>ฟาร์มเลี้ยง</option></datalist>
+<div class="sec">ตำแหน่ง</div>
+<div class="two"><div class="f"><label for="fLat">ละติจูด</label><input id="fLat" inputmode="decimal" placeholder="17.4xxxx"></div><div class="f"><label for="fLon">ลองจิจูด</label><input id="fLon" inputmode="decimal" placeholder="104.7xxxx"></div></div>
+<div class="f"><label for="fPaste">หรือวางลิงก์ Google Maps หรือพิกัด</label><input id="fPaste" placeholder="เช่น 17.40, 104.78"></div>
+<div class="sec">สินค้าและการรับรอง Q</div>
+<div class="f"><label for="fProducts">สินค้า Q (บรรทัดละรายการ)</label><textarea id="fProducts" rows="4"></textarea></div>
+<div class="two"><div class="f"><label for="fType">ประเภท</label><input id="fType" list="typeList"><datalist id="typeList"><option>ข้าว</option><option>ผลไม้</option><option>ผัก</option><option>สัตว์น้ำ</option><option>ปศุสัตว์</option><option>อาหารแปรรูป</option></datalist></div><div class="f"><label for="fStd">มาตรฐาน</label><input id="fStd" list="stdList"></div></div>
+<datalist id="stdList"><option>GAP</option><option>Organic</option><option>HACCP</option><option>GMP</option></datalist>
+<div class="two"><div class="f"><label for="fAgency">หน่วยรับรอง</label><input id="fAgency" list="agList"></div><div class="f"><label for="fCert">การตรวจ</label><select id="fCert"><option>ร้านใหม่</option><option>ร้านเก่า (ตรวจติดตาม)(คงเดิม)</option></select></div></div>
+<datalist id="agList"><option>กรมวิชาการเกษตร</option><option>กรมการข้าว</option><option>กรมประมง</option><option>กรมปศุสัตว์</option></datalist>
+<div class="two"><div class="f"><label for="fCertDate">วันที่รับรองหรือติดตาม</label><input id="fCertDate" type="date"></div><div class="f"><label for="fExpiry">วันหมดอายุ</label><input id="fExpiry" type="date"></div></div>
+<p style="color:var(--mute);font-size:14px;margin:0">เว้นวันหมดอายุไว้ได้ ระบบจะเติมให้ 3 ปีนับจากวันที่รับรอง</p>
+<p class="err" id="eErr" role="alert"></p>
+</div>
+<div class="df"><button class="btn" type="button" data-close>ยกเลิก</button><button class="btn p" type="submit">บันทึก</button></div>
+</form></dialog>
+
+<dialog id="dConnect"><form id="fConnect"><div class="dh"><h3>เชื่อมต่อ Apps Script เพื่อแก้ข้อมูล</h3><button class="ib" type="button" data-close aria-label="ปิด">✕</button></div>
+<div class="db"><p style="margin-top:0">หน้านี้อ่านชีตได้อยู่แล้ว ส่วนการเพิ่ม แก้ หรือลบลงชีตต้องผ่าน Apps Script ที่ติดตั้งในชีต</p>
+<div class="f"><label for="cUrl">URL ของเว็บแอป Apps Script</label><input id="cUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"></div>
+<p style="color:var(--mute);font-size:14px;margin:0">ได้จาก Deploy > New deployment > Web app ใน Apps Script ระบบจะจำค่านี้ไว้ในเบราว์เซอร์เครื่องนี้</p><p class="err" id="cErr" role="alert"></p></div>
+<div class="df"><button class="btn" type="button" data-close>ยกเลิก</button><button class="btn p" type="submit">เชื่อมต่อ</button></div></form></dialog>
+
+<dialog id="dLogin"><form id="fLogin"><div class="dh"><h3>เข้าสู่โหมดแก้ไขข้อมูล</h3><button class="ib" type="button" data-close aria-label="ปิด">✕</button></div>
+<div class="db"><div class="f"><label for="lPin">รหัสผ่านผู้แก้ไข</label><input id="lPin" type="password" autocomplete="current-password" required></div>
+<p style="color:var(--mute);font-size:14px;margin:0">ใช้รหัสเดียวกับ ADMIN_PIN ที่ตั้งไว้ใน Apps Script</p><p class="err" id="lErr" role="alert"></p></div>
+<div class="df"><button class="btn" type="button" data-close>ยกเลิก</button><button class="btn p" type="submit">เข้าสู่ระบบ</button></div></form></dialog>
+
+<dialog id="dDel"><div class="dh"><h3>ลบรายการนี้?</h3></div><div class="db"><p id="delB" style="margin:0"></p><p class="err" id="delErr" role="alert"></p></div><div class="df"><button class="btn" data-close>ยกเลิก</button><button class="btn d" id="delOk">ลบรายการ</button></div></dialog>
+
+<script>
+/* ตั้งค่า: SHEET_ID คือรหัสชีต ส่วน APPS_SCRIPT_URL ใส่ URL /exec ของ Apps Script เพื่อเปิดการแก้ไขลงชีต */
+const SHEET_ID='1ZvJQ7uLlDVk48q052ED32Uml0npg5DMxsAWqpGDKqgY';
+const SHEET_GID=0;
+const APPS_SCRIPT_URL='';
+/* ข้อมูลสำรองวันที่ 22 ธ.ค. 2569 ใช้เมื่อดึงชีตไม่ได้ */
+const SNAPSHOT=[{"id": 1, "name": "กลุ่มวิสาหกิจชุมชนแปรรูปอาหารสองคอนพัฒนา", "tambon": "พระซอง", "amp": "เมืองนครพนม", "phone": "092-667-5917", "cert": "ร้านเก่า (ตรวจติดตาม)(คงเดิม)", "type": "ข้าว", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเองและสมาชิกในกลุ่ม", "certDate": "2024-06-10", "reportDate": "2024-09-13", "expiry": "2028-05-14", "lat": 17.053439, "lon": 104.575065, "products": ["ข้าวหอมมะลินครพนม", "ข้าวฮางงอกไรซ์เบอร์รี่", "ข้าวกล้องงอกไรซ์เบอร์รี่", "ข้าวเหนียวดำ", "ข้าวหอมมะลิอินทรีย์", "ข้าวฮางบด", "ข้าวฮางงอกหอมมะลิ", "ข้าวกล้องหอมมะลิ", "ข้าวกล้องหอมมะลิน้ำนม"], "geoAmp": "นาแก"}, {"id": 2, "name": "ข้าวคุณแม่", "tambon": "ฝั่งแดง", "amp": "ธาตุพนม", "phone": "092-493-0464", "cert": "ร้านใหม่", "type": "อาหารแปรรูป", "std": "HACCP", "agency": "กรมการข้าว", "source": "ผลิตเองและสมาชิกในกลุ่ม", "certDate": "2025-05-15", "reportDate": "2025-05-23", "expiry": "2028-05-14", "lat": 16.93647, "lon": 104.67548, "products": ["Rice Cereal Pops", "สะดิ้งขนมข้าวอบกรอบผสมโปรตีนจิ้งหรีด", "จมูกข้าวฮางงอก 6 สายพันธุ์", "ข้าวฮางงอกไรซ์เบอรี่", "ข้าวฮางงอกหอมมะลิ105", "ข้าวฮางงอกหอมมะลินิล", "ข้าวฮางงอกหอมมะลิแดง", "ข้าวฮางงอกลืมผัว", "ข้าวฮางงอก กข.6", "ข้าวกล้องหอมมะลิ", "ข้าวหอมมะลิ105"], "geoAmp": "ธาตุพนม"}, {"id": 3, "name": "เจ๊น้อยปลานิลสด", "tambon": "อาจสามารถ", "amp": "เมืองนครพนม", "phone": "088-035-6662", "cert": "ร้านใหม่", "type": "สัตว์น้ำ", "std": "GAP", "agency": "กรมประมง", "source": "ฟาร์มเลี้ยง", "certDate": "2025-05-16", "reportDate": "2025-05-22", "expiry": "2028-05-15", "lat": 17.44337, "lon": 104.74908, "products": ["ปลานิล", "ปลาเผาะ"], "geoAmp": "เมืองนครพนม"}, {"id": 4, "name": "น.ส.พรหมอักษร แก้วมหานิล", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2025-05-18", "reportDate": "2026-08-04", "expiry": "2028-05-17", "lat": 16.4640925, "lon": 103.96497, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": null}, {"id": 5, "name": "นครพนมฟาร์ม สาขานครพนม (เทศบาลเมือง)", "tambon": "ในเมือง", "amp": "เมืองนครพนม", "phone": "065-153-2445", "cert": "ร้านใหม่", "type": "สัตว์น้ำ", "std": "GAP", "agency": "กรมประมง", "source": "ฟาร์มเลี้ยง", "certDate": "2025-05-16", "reportDate": "2025-05-22", "expiry": "2028-05-15", "lat": 17.40411, "lon": 104.78515, "products": ["ปลานิล"], "geoAmp": "เมืองนครพนม"}, {"id": 6, "name": "นครพนมฟาร์ม สาขานครพนม (หนองญาติ)", "tambon": "หนองญาติ", "amp": "เมืองนครพนม", "phone": "065-153-2445", "cert": "ร้านใหม่", "type": "สัตว์น้ำ", "std": "GAP", "agency": "กรมประมง", "source": "ฟาร์มเลี้ยง", "certDate": "2025-05-16", "reportDate": "2025-05-22", "expiry": "2028-05-15", "lat": 17.37976, "lon": 104.7372, "products": ["ปลานิล"], "geoAmp": "เมืองนครพนม"}, {"id": 7, "name": "นางเกตชราพร ภาษา", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 172.35772, "lon": 104.799801, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": null}, {"id": 8, "name": "นางดอกด้าย อินทร์กอง", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2025-05-19", "reportDate": "2026-08-04", "expiry": "2028-05-18", "lat": 17.2689858, "lon": 104.77586, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 9, "name": "นางดาหวัน เพียพล", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.2539911, "lon": 104.79064, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 10, "name": "นางบุญชู ผลพันธุ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5190493, "lon": 104.57125, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 11, "name": "นางประกอบ แก้วดี", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.2539911, "lon": 104.79064, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 12, "name": "นางประคอง กิติศรีวรพันธุ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5190493, "lon": 104.57125, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 13, "name": "นางประดม พ่อสียา", "tambon": "นาใน", "amp": "โพนสวรรค์", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 14, "name": "นางประนมพร ศรีมีทรัพย์", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2025-05-19", "reportDate": "2026-08-04", "expiry": "2028-05-18", "lat": 16.4640925, "lon": 103.96497, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": null}, {"id": 15, "name": "นางประไพ ขุนระวัง", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5516268, "lon": 104.59731, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 16, "name": "นางประยงค์ เกษมสินธุ์", "tambon": "นาใน", "amp": "โพนสวรรค์", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 17, "name": "นางผ่องศรี วงค์โส", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.4322509, "lon": 104.60806, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "โพนสวรรค์"}, {"id": 18, "name": "นางพรรณี ทุมสาร", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-04", "expiry": "2027-07-18", "lat": 17.5484576, "lon": 104.56612, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 19, "name": "นางมณฑา บุญตระกูล (แปลงที่ 1)", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 20, "name": "นางมณฑา บุญตระกูล (แปลงที่ 2)", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 21, "name": "นางรัศมี อุทาวงค์", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-18", "reportDate": "2026-08-04", "expiry": "2027-05-17", "lat": 17.299596, "lon": 104.757865, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 22, "name": "นางรัศมี อุทาวงค์", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2025-05-19", "reportDate": "2026-08-04", "expiry": "2028-05-18", "lat": 17.299596, "lon": 104.757865, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 23, "name": "นางละไม คำสุจริต", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.4140559, "lon": 104.685, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 24, "name": "นางสมพร นาตาล", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 25, "name": "นางสายชล บุญโนนแต้", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-18", "reportDate": "2026-08-04", "expiry": "2027-05-17", "lat": 17.2987915, "lon": 104.76097, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 26, "name": "นางสาวกัลฤกษ์ บัวสุดตา", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.2539911, "lon": 104.79064, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 27, "name": "นางสาวจิตตา บุสุวะ", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5190493, "lon": 104.57125, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 28, "name": "นางสาวฉวีวรรณ ตามา", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.4141913, "lon": 104.685, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 29, "name": "นางสาวชนิดา วดีศิริศักดิ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 30, "name": "นางสาวดวงใจ คำสุจริต", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.3844355, "lon": 104.68431, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 31, "name": "นางสาวนิตยา บุสุวะ", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5190493, "lon": 104.57125, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 32, "name": "นางสาวพรพิมล วงค์โส", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2025-05-19", "reportDate": "2026-08-04", "expiry": "2028-05-18", "lat": 17.2648693, "lon": 104.76324, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 33, "name": "นางสาวแววตา รอดฮ้อย", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.2539911, "lon": 104.79064, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 34, "name": "นางสาวศิราณี ชาลีพล", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2025-05-19", "reportDate": "2026-08-04", "expiry": "2028-05-18", "lat": 17.2539911, "lon": 104.79064, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 35, "name": "นายคำปอน ปารีสร้อย", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2025-05-19", "reportDate": "2026-08-04", "expiry": "2028-05-18", "lat": 17.2539911, "lon": 104.79064, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 36, "name": "นายเฉลียว ทันที", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.4143267, "lon": 104.685, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 37, "name": "นายชัยยุทธ ประพัสรางค์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.512946, "lon": 104.564576, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 38, "name": "นายบัวลี แผ่นพรหม", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 39, "name": "นายพรพินิช อุทังโค", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5190493, "lon": 104.57125, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 40, "name": "นายฤทธินันท์ ยำยวน", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2025-05-19", "reportDate": "2026-08-04", "expiry": "2028-05-18", "lat": 17.2539911, "lon": 104.79064, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 41, "name": "นายละเอียด วดีศิริศักดิ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 42, "name": "นายวินัย คำสุจริต", "tambon": "ขามเฒ่า", "amp": "เมืองนครพนม", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-05-21", "reportDate": "2026-08-04", "expiry": "2027-05-20", "lat": 17.2539911, "lon": 104.79064, "products": ["ลิ้นจี่ นพ.1"], "geoAmp": "เมืองนครพนม"}, {"id": 43, "name": "นายสมัย กวนศักดิ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.4353235, "lon": 104.45351, "products": ["สับปะรด"], "geoAmp": "โพนสวรรค์"}, {"id": 44, "name": "นายสุกัน นครังสุ", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5190493, "lon": 104.57125, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 45, "name": "นายสุขสันต์ พรรณวงษ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5516268, "lon": 104.59731, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 46, "name": "นายสุขี พรรณวงษ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5325484, "lon": 104.56612, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 47, "name": "นายสุรชัย กวนศักดิ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-04", "expiry": "2027-07-18", "lat": 17.5484576, "lon": 104.56612, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 48, "name": "นายอนุชา วดีศิริศักดิ์", "tambon": "โนนตาล", "amp": "ท่าอุเทน", "phone": "", "cert": "ร้านใหม่", "type": "ผลไม้", "std": "GAP", "agency": "กรมวิชาการเกษตร", "source": "ผลิตเอง", "certDate": "2024-07-19", "reportDate": "2026-08-05", "expiry": "2027-07-18", "lat": 17.5224828, "lon": 104.57029, "products": ["สับปะรด"], "geoAmp": "ท่าอุเทน"}, {"id": 49, "name": "ร้านค้า อตก.อำเภอธาตุพนม จ.นครพนม", "tambon": "ฝั่งแดง", "amp": "ธาตุพนม", "phone": "081-053-5251", "cert": "ร้านเก่า (ตรวจติดตาม)(คงเดิม)", "type": "ข้าว", "std": "GAP", "agency": "กรมการข้าว", "source": "", "certDate": "2021-09-06", "reportDate": "2022-02-02", "expiry": "2028-05-14", "lat": 16.91666, "lon": 104.68117, "products": ["ข้าวหอมมะลิ"], "geoAmp": "ธาตุพนม"}, {"id": 50, "name": "ร้านพรีเมียมช้อพนครพนม อ.เมืองนครพนม จ.นครพนม", "tambon": "ในเมือง", "amp": "เมืองนครพนม", "phone": "081-927-6991", "cert": "ร้านเก่า (ตรวจติดตาม)(คงเดิม)", "type": "ข้าว", "std": "GAP", "agency": "กรมการข้าว", "source": "", "certDate": "2024-06-28", "reportDate": "2024-09-13", "expiry": "2024-09-05", "lat": 17.40928117, "lon": 104.7820854, "products": ["ข้าวหอมมะลิ", "แตงโมไร้เมล็ด", "โคขุน", "เมล่อน"], "geoAmp": "เมืองนครพนม"}, {"id": 51, "name": "วิสาหกิจชุมชนกลุ่มข้าวอินทรีย์โคกพระธาย", "tambon": "โพนทอง", "amp": "บ้านแพง", "phone": "093-498-7789", "cert": "ร้านเก่า (ตรวจติดตาม)(คงเดิม)", "type": "ข้าว", "std": "Organic", "agency": "กรมการข้าว", "source": "ผลิตเองและสมาชิกในกลุ่ม", "certDate": "2025-03-12", "reportDate": "2025-05-23", "expiry": "2026-07-22", "lat": 17.83717, "lon": 104.16981, "products": ["ข้าวหอมมะลิอินทรีย์ 105", "ข้าวเหนียวแดงไรซ์เบอรี่", "ข้าวหกสหาย", "ข้าวเหนียวดำ", "ข้าวฮางงอก"], "geoAmp": "นาทม"}, {"id": 52, "name": "วิสาหกิจชุมชนกลุ่มแปรรูปข้าวตำบลบ้านผึ้ง", "tambon": "บ้านผึ้ง", "amp": "เมืองนครพนม", "phone": "081-262-0474", "cert": "ร้านเก่า (ตรวจติดตาม)(คงเดิม)", "type": "ข้าว", "std": "GAP", "agency": "กรมการข้าว", "source": "ผลิตเองและสมาชิกในกลุ่ม", "certDate": "2025-05-15", "reportDate": "2025-05-23", "expiry": "2028-05-14", "lat": 17.365134, "lon": 104.595262, "products": ["ข้าวฮางศรีโครตบูรณ์", "ข้าวฮางหอมมะลิ-อินทรีย์", "ข้าวฮางหอมมะลินิล", "ข้าวฮางไรซ์เบอร์รี่-อินทรีย์", "ข้าวฮางหอมมะลิแดง", "ข้าวหอมมะลิอินทรีย์", "ข้าวกล้องหอมมะลิแดง(มันปู)", "ข้าวกล้องหอมมะลิ-อินทรีย์", "ข้าวกล้องไรซ์เบอร์รี่", "ข้าวกล้องศรีโครตบูรณ์-อินทรีย์", "ข้าวกล้องเหนียวดำ"], "geoAmp": "เมืองนครพนม"}, {"id": 53, "name": "วิสาหกิจชุมชนแปลงใหญ่ข้าวอินทรีย์โพนสวรรค์", "tambon": "โพนจาน", "amp": "โพนสวรรค์", "phone": "065-725-4237", "cert": "ร้านใหม่", "type": "ข้าว", "std": "GAP", "agency": "กรมการข้าว", "source": "ผลิตเองและสมาชิกในกลุ่ม", "certDate": "2025-03-12", "reportDate": "2025-05-23", "expiry": "2026-06-22", "lat": 17.44455, "lon": 104.3841, "products": ["ข้าวขาว-อินทรีย์", "ข้าวหอมมะลิแดง-อินทรีย์", "ข้าวกล้องหอมมะลิ", "ข้าวหอมมะลิดำ", "ข้าวเหนียวดำ", "ข้าวไรซ์เบอร์รี่"], "geoAmp": "โพนสวรรค์"}, {"id": 54, "name": "วิสาหกิจชุมชนแปรรูปผลิตภัณฑ์การเกษตรในเขตปฏิรูปที่ดิน", "tambon": "บ้านแก้ง", "amp": "นาแก", "phone": "084-896-6971", "cert": "ร้านเก่า (ตรวจติดตาม)(คงเดิม)", "type": "ข้าว", "std": "GAP", "agency": "กรมการข้าว", "source": "ผลิตเองและสมาชิกในกลุ่ม", "certDate": "2024-06-27", "reportDate": "2025-05-23", "expiry": "2028-05-14", "lat": 16.906332, "lon": 104.470165, "products": ["ข้าวเหนียวดำ", "ข้าวหอมมะลิอินทรีย์", "ข้าวหอมมะลิแดง", "ข้าวไรซ์เบอร์รี่", "ข้าวฮางงอก", "ข้าวหอมมะลิ 105", "ข้าวฮางงอก 6 สายพันธุ์"], "geoAmp": "นาแก"}, {"id": 55, "name": "วิสาหกิจชุมชนแปรรูปผลิตภัณฑ์การเกษตรบ้านห้วยไห", "tambon": "บ้านค้อ", "amp": "โพนสวรรค์", "phone": "081-482-0809", "cert": "ร้านใหม่", "type": "ข้าว", "std": "Organic", "agency": "กรมการข้าว", "source": "ผลิตเองและสมาชิกในกลุ่ม", "certDate": "2025-03-12", "reportDate": "2025-05-23", "expiry": "2026-06-22", "lat": 17.37655, "lon": 104.10176, "products": ["ข้าวกล้องไรซ์เบอร์รี่", "ข้าวกล้องหอมมะลิ", "ข้าวกล้องหอมมะลิแดง", "ข้าวกล้องเหนียวดำ", "จมูกข้าวไรซ์เบอร์รี่"], "geoAmp": null}];
+const GEO={"W": 600, "H": 921, "minx": 103.98173417839946, "maxy": 18.023985356553847, "k": 0.9542115536805638, "s": 712.1102763135796, "pad": 20, "districts": [{"name": "วังยาง", "d": "M378.6,713.3L368.1,714.8L365.2,723.1L364.1,727.0L360.8,727.6L353.1,736.7L343.3,742.0L319.0,748.5L322.1,747.3L319.8,746.5L321.2,744.4L312.9,741.3L316.7,734.0L315.2,723.4L310.1,724.9L307.4,722.5L301.8,724.3L293.4,723.0L294.0,716.7L279.4,708.6L278.4,703.1L272.4,706.8L272.7,699.7L278.3,697.5L276.2,694.9L279.3,691.9L276.9,681.6L278.9,678.7L281.7,673.9L285.8,675.9L289.6,673.6L296.1,659.9L300.8,656.5L304.6,650.1L309.6,651.1L321.5,654.2L340.5,666.5L354.1,669.5L362.3,667.7L369.9,665.2L375.1,678.7L384.5,682.7L392.0,706.2L390.0,709.9L378.6,713.3Z", "lx": 330.9, "ly": 697.3}, {"name": "โพนสวรรค์", "d": "M336.6,489.3L313.4,491.9L308.6,478.9L314.3,467.1L311.1,461.2L315.7,451.9L312.9,445.2L264.7,445.9L258.7,442.7L248.9,441.6L227.5,441.3L211.1,451.0L176.0,453.9L166.4,444.2L167.7,436.3L159.8,429.5L161.7,420.2L154.7,392.1L167.9,388.8L194.5,391.3L199.3,387.7L205.8,391.6L219.5,367.6L230.1,361.6L243.2,367.8L250.6,380.3L258.2,376.7L262.3,380.5L269.7,376.0L275.5,371.8L275.6,362.5L278.4,359.7L285.2,371.5L296.1,370.8L298.4,360.6L310.3,358.1L318.7,365.6L333.8,365.6L352.8,357.6L367.8,360.8L383.7,352.7L387.2,358.4L388.9,355.8L396.3,358.6L407.3,379.3L403.9,380.1L403.8,384.0L409.5,383.3L414.1,387.1L426.6,404.7L428.4,422.6L437.3,433.1L450.7,436.9L462.8,434.2L471.0,445.8L464.9,451.6L455.2,451.1L431.1,458.1L432.5,445.6L425.9,438.4L416.6,436.8L412.2,444.8L403.4,444.7L404.7,458.0L402.8,462.8L398.8,464.3L371.0,485.0L358.3,484.6L351.8,488.3L336.6,489.3Z", "lx": 310.3, "ly": 417.1}, {"name": "นาทม", "d": "M126.1,189.3L116.4,203.5L112.7,203.3L106.3,211.3L109.1,217.3L100.6,224.3L82.5,229.3L85.4,223.6L77.5,221.4L74.7,216.7L72.9,222.0L66.6,223.7L66.4,216.5L72.0,214.9L71.9,209.6L57.7,201.1L52.7,201.7L49.9,210.1L43.4,196.0L39.1,183.5L47.0,180.2L43.6,172.3L40.5,171.7L40.9,158.0L31.1,149.4L34.4,145.1L20.0,138.3L23.2,135.5L21.7,132.0L24.4,133.3L22.1,129.9L24.3,128.5L21.5,128.1L25.0,125.1L34.4,110.5L36.2,113.4L41.4,113.2L43.2,108.2L53.0,101.2L71.7,103.8L74.9,106.0L74.3,111.0L79.5,110.5L76.7,118.2L80.8,124.0L99.4,103.1L115.9,91.7L123.5,68.5L146.7,85.3L157.9,101.7L161.3,118.5L157.8,125.3L160.8,127.3L154.0,129.5L158.7,135.6L167.0,139.0L163.3,145.9L168.0,149.5L162.3,162.0L159.4,168.6L164.3,173.2L165.4,180.3L153.4,189.2L142.1,184.0L137.3,188.3L127.8,186.9L126.1,189.3Z", "lx": 98.8, "ly": 150.5}, {"name": "นาหว้า", "d": "M155.3,445.7L149.6,443.3L148.0,445.3L148.0,451.6L151.3,453.3L139.1,452.1L134.8,460.4L130.5,457.2L129.9,462.4L134.7,463.0L136.4,468.2L128.2,466.7L128.8,473.0L121.6,478.4L118.5,476.9L118.0,465.0L112.4,465.4L110.0,470.1L106.3,470.4L106.8,463.0L101.1,464.7L97.5,461.9L94.0,463.1L97.6,465.7L94.6,472.0L99.3,469.6L101.5,471.8L97.4,481.3L91.9,480.8L94.4,476.2L85.1,468.9L81.8,477.8L84.2,480.1L81.4,480.1L74.8,472.4L71.1,471.3L71.9,467.2L58.0,450.1L55.3,442.0L41.1,413.8L38.2,403.0L46.0,401.3L48.8,391.5L56.7,375.5L58.7,371.3L55.7,349.2L58.5,344.7L64.6,342.9L68.9,327.1L64.3,318.7L53.9,309.8L55.8,300.6L55.7,294.4L51.6,294.4L53.9,291.3L57.6,293.8L61.9,289.2L65.4,294.1L77.9,289.6L80.5,285.2L89.6,295.7L92.6,308.1L113.6,318.0L121.7,326.1L138.4,327.7L153.0,337.0L166.0,335.9L162.0,339.1L163.3,344.5L160.6,343.1L157.0,348.3L152.3,347.2L148.6,350.7L147.4,346.5L151.6,342.3L143.6,338.2L140.2,340.5L143.1,341.7L143.1,351.6L135.3,347.9L135.8,351.4L133.1,352.6L128.6,346.8L121.0,351.0L124.2,350.9L125.5,356.6L122.5,357.0L123.6,360.2L120.3,359.8L123.9,362.7L117.1,365.3L121.1,369.8L118.7,369.9L120.5,375.4L117.7,380.4L121.4,386.1L132.5,379.4L139.7,385.6L154.9,391.3L161.7,420.2L159.8,429.5L167.7,436.3L166.4,444.2L163.8,448.3L155.3,445.7Z", "lx": 99.1, "ly": 392.3}, {"name": "นาแก", "d": "M425.2,763.0L430.6,761.7L435.4,754.1L440.3,756.1L443.1,761.0L440.0,764.2L440.7,769.0L444.5,767.0L453.2,769.4L450.1,781.3L456.7,777.3L463.0,783.9L466.7,811.5L464.5,838.1L459.5,847.2L444.5,848.6L434.9,845.1L416.3,847.3L405.7,844.4L401.4,845.9L390.0,846.8L370.7,855.7L362.1,854.9L352.6,845.4L348.8,845.1L347.0,847.2L351.4,849.3L357.9,861.8L355.5,859.8L356.0,862.2L353.3,860.6L354.3,863.5L350.4,863.1L349.5,854.0L342.0,848.8L344.6,855.6L342.7,862.3L340.1,862.2L340.1,871.9L335.0,867.4L337.3,851.3L331.7,852.1L331.4,860.9L329.2,856.7L326.3,857.9L330.4,847.7L324.9,850.9L323.5,847.4L331.0,840.8L321.4,844.9L317.5,850.3L313.5,842.5L310.3,848.2L307.3,836.9L303.0,845.4L310.2,862.7L303.5,864.4L291.3,845.0L282.6,846.0L281.1,841.0L275.8,842.0L275.0,834.2L249.7,838.7L240.7,852.8L239.6,859.8L233.5,864.5L227.5,850.9L221.2,851.2L221.3,847.1L213.0,845.1L209.4,839.2L201.2,840.3L202.2,833.1L197.7,825.0L199.6,818.8L214.4,805.5L215.4,804.5L227.3,799.9L237.7,800.5L246.2,779.5L250.2,771.8L248.1,764.9L271.2,760.1L274.6,745.0L292.0,737.9L296.7,735.6L298.1,737.8L302.4,733.5L301.8,724.3L307.4,722.5L310.1,724.9L315.2,723.4L316.7,734.0L312.9,741.3L321.2,744.4L319.8,746.5L322.1,747.3L318.9,748.3L343.3,742.0L353.1,736.7L360.8,727.6L364.1,727.0L365.2,723.1L368.1,714.8L378.6,713.3L390.0,709.9L392.0,706.2L384.5,682.7L385.0,680.5L389.7,680.7L396.9,682.9L398.3,686.5L404.2,683.3L407.0,685.9L411.6,684.4L415.7,691.0L421.5,690.7L422.0,695.9L427.6,698.5L422.6,703.5L426.9,706.3L423.7,709.0L427.9,712.9L420.7,715.6L427.1,722.6L429.2,720.7L427.7,729.6L427.6,735.6L418.1,740.0L424.8,751.6L415.0,755.4L423.1,755.5L425.2,763.0Z", "lx": 348.3, "ly": 791.4}, {"name": "ศรีสงคราม", "d": "M151.6,342.3L147.4,346.5L148.6,350.7L152.3,347.2L157.0,348.3L160.6,343.1L163.3,344.5L162.0,339.1L166.0,335.9L153.0,337.0L138.4,327.7L121.7,326.1L113.6,318.0L92.6,308.1L89.6,295.7L80.5,285.2L81.1,273.7L84.5,270.0L85.9,272.3L88.9,270.7L85.9,268.9L88.4,263.3L80.3,264.9L77.8,257.1L85.5,253.1L79.5,250.2L84.9,248.5L84.6,243.8L72.9,232.4L74.8,230.0L76.1,234.2L78.9,233.6L77.5,221.4L85.4,223.6L82.5,229.3L100.6,224.3L109.1,217.3L106.3,211.3L112.7,203.3L116.4,203.5L126.1,189.3L127.8,186.9L137.3,188.3L142.1,184.0L153.4,189.2L147.5,189.1L147.3,193.8L155.3,195.4L158.2,193.0L160.0,197.0L155.0,202.8L160.5,208.4L158.6,211.9L164.6,210.1L165.3,215.4L173.3,214.5L174.8,217.6L178.5,213.1L179.3,217.4L182.7,218.0L181.4,224.1L184.9,222.4L184.0,230.1L194.7,230.2L209.3,218.4L223.5,226.6L232.8,217.6L242.0,221.4L243.3,227.7L247.6,231.5L250.4,224.2L255.5,223.5L263.2,214.1L270.6,218.0L284.0,236.3L280.1,247.2L274.1,241.7L266.9,244.1L262.5,252.2L258.9,252.5L262.8,259.9L281.3,261.9L294.7,274.4L297.0,282.0L288.3,286.3L287.2,292.4L293.5,302.3L294.2,310.7L302.6,314.9L302.0,320.8L306.7,324.5L306.2,342.1L310.3,358.1L298.4,360.6L296.1,370.8L285.2,371.5L278.4,359.7L275.6,362.5L275.5,371.8L269.7,376.0L262.3,380.5L258.2,376.7L250.6,380.3L243.2,367.8L230.1,361.6L219.5,367.6L205.8,391.6L199.3,387.7L194.5,391.3L167.9,388.8L154.9,391.3L139.7,385.6L132.5,379.4L121.4,386.1L117.7,380.4L120.5,375.4L118.7,369.9L121.1,369.8L117.1,365.3L123.9,362.7L120.3,359.8L123.6,360.2L122.5,357.0L125.5,356.6L124.2,350.9L121.0,351.0L128.6,346.8L133.1,352.6L135.8,351.4L135.3,347.9L143.1,351.6L143.1,341.7L140.2,340.5L143.6,338.2L151.6,342.3Z", "lx": 191.7, "ly": 294.4}, {"name": "ธาตุพนม", "d": "M515.3,871.3L508.8,872.3L503.8,880.8L507.2,897.4L490.0,895.2L486.1,900.8L481.1,896.9L465.1,873.7L465.6,862.0L459.5,847.2L464.5,838.1L466.7,811.5L463.0,783.9L467.0,777.4L472.7,780.4L473.6,777.6L469.9,765.6L483.6,752.6L496.4,750.4L509.8,750.9L518.4,724.0L519.6,716.7L517.9,709.8L520.9,704.1L516.7,698.3L517.4,691.9L515.5,683.0L519.6,672.6L507.4,660.9L504.2,662.2L487.9,652.7L487.8,641.8L495.3,631.0L501.9,630.6L507.6,623.0L521.9,622.4L528.5,627.8L529.9,630.9L545.3,635.1L548.2,654.3L568.1,657.5L560.0,673.5L551.6,694.3L531.4,728.3L528.0,749.0L531.1,771.6L531.6,781.9L532.4,803.6L535.1,817.6L545.5,835.4L548.5,847.5L533.3,888.3L524.0,885.5L515.3,871.3Z", "lx": 509.8, "ly": 775.7}, {"name": "เรณูนคร", "d": "M483.6,752.6L469.9,765.6L473.6,777.6L472.7,780.4L467.0,777.4L463.0,783.9L456.7,777.3L450.1,781.3L453.2,769.4L444.5,767.0L440.7,769.0L440.0,764.2L443.1,761.0L440.3,756.1L435.4,754.1L430.6,761.7L425.2,763.0L423.1,755.5L415.0,755.4L424.8,751.6L418.1,740.0L427.6,735.6L427.7,729.6L429.2,720.7L427.1,722.6L420.7,715.6L427.9,712.9L423.7,709.0L426.9,706.3L422.6,703.5L427.6,698.5L422.1,696.5L442.1,687.2L445.4,679.2L448.1,670.5L458.6,662.0L466.3,641.2L471.5,638.2L495.3,631.0L487.8,641.8L487.9,652.7L504.2,662.2L507.4,660.9L519.6,672.6L515.5,683.0L517.4,691.9L516.7,698.3L520.9,704.1L517.9,709.8L519.6,716.7L518.4,724.0L509.8,750.9L496.4,750.4L483.6,752.6Z", "lx": 472.0, "ly": 710.2}, {"name": "ท่าอุเทน", "d": "M507.9,412.4L511.8,412.9L514.9,421.3L512.4,428.1L506.1,431.8L498.7,430.9L495.7,427.5L487.4,433.4L485.4,440.3L480.4,440.8L471.0,445.8L462.8,434.2L450.7,436.9L437.3,433.1L428.4,422.6L426.6,404.7L414.1,387.1L409.5,383.3L403.8,384.0L403.9,380.1L407.3,379.3L396.3,358.6L388.9,355.8L387.2,358.4L383.7,352.7L367.8,360.8L352.8,357.6L333.8,365.6L318.7,365.6L310.3,358.1L306.2,342.1L306.7,324.5L302.0,320.8L302.6,314.9L294.2,310.7L293.5,302.3L287.2,292.4L288.3,286.3L297.0,282.0L294.7,274.4L281.3,261.9L262.8,259.9L258.9,252.5L262.5,252.2L266.9,244.1L274.1,241.7L280.1,247.2L284.0,236.3L270.6,218.0L263.2,214.1L255.5,223.5L250.4,224.2L247.6,231.5L243.3,227.7L242.0,221.4L232.8,217.6L229.2,197.9L234.6,186.9L234.9,174.3L231.7,166.4L223.5,163.7L223.3,154.4L226.8,149.9L230.5,153.5L236.4,147.4L256.8,153.1L273.3,162.9L295.6,200.1L300.4,214.4L336.3,263.6L349.7,281.9L367.0,292.9L429.3,329.7L446.6,333.6L468.8,350.9L485.1,359.0L516.6,381.7L525.0,392.0L526.8,399.3L521.9,402.5L519.0,400.1L517.1,404.3L513.0,401.7L512.8,405.4L507.7,407.4L507.9,412.4Z", "lx": 370.0, "ly": 316.2}, {"name": "บ้านแพง", "d": "M223.3,154.4L223.5,163.7L231.7,166.4L234.9,174.3L234.6,186.9L229.2,197.9L232.8,217.6L223.5,226.6L209.3,218.4L194.7,230.2L184.0,230.1L184.9,222.4L181.4,224.1L182.7,218.0L179.3,217.4L178.5,213.1L174.8,217.6L173.3,214.5L165.3,215.4L164.6,210.1L158.6,211.9L160.5,208.4L155.0,202.8L160.0,197.0L158.2,193.0L155.3,195.4L147.3,193.8L147.5,189.1L153.4,189.2L165.4,180.3L164.3,173.2L159.4,168.6L162.3,162.0L168.0,149.5L163.3,145.9L167.0,139.0L158.7,135.6L154.0,129.5L160.8,127.3L157.8,125.3L161.3,118.5L157.9,101.7L146.7,85.3L123.8,68.6L112.4,60.6L108.7,36.0L109.7,33.5L115.1,34.0L129.5,27.0L135.6,20.0L149.8,35.1L150.9,26.3L156.0,26.9L155.2,23.9L161.7,20.4L169.1,28.6L185.6,51.6L217.3,131.0L222.2,138.2L236.4,147.4L230.5,153.5L226.8,149.9L223.3,154.4Z", "lx": 179.9, "ly": 127.1}, {"name": "เมืองนครพนม", "d": "M577.6,619.6L576.7,633.2L568.1,657.5L548.2,654.3L545.3,635.1L529.9,630.9L528.5,627.8L521.9,622.4L507.6,623.0L501.9,630.6L495.3,631.0L471.5,638.2L476.8,627.5L475.7,613.8L496.8,590.6L492.5,585.5L487.6,576.5L492.7,568.7L496.5,546.5L495.4,537.3L490.0,514.5L487.1,512.3L482.0,514.7L475.3,526.4L475.4,532.6L467.0,535.3L463.2,551.2L435.2,548.5L419.0,553.4L406.8,546.9L397.8,543.9L384.0,551.6L381.9,552.7L375.8,555.0L360.4,550.9L356.7,547.1L347.6,546.6L315.5,520.3L320.1,507.4L313.5,497.2L313.4,491.9L336.6,489.3L351.8,488.3L358.3,484.6L371.0,485.0L398.8,464.3L402.8,462.8L404.7,458.0L403.4,444.7L412.2,444.8L416.6,436.8L425.9,438.4L432.5,445.6L431.1,458.1L455.2,451.1L464.9,451.6L471.0,445.8L480.4,440.8L485.4,440.3L487.4,433.4L495.7,427.5L498.7,430.9L506.1,431.8L512.4,428.1L514.9,421.3L511.8,412.9L507.9,412.4L507.7,407.4L512.8,405.4L513.0,401.7L517.1,404.3L519.0,400.1L521.9,402.5L526.8,399.3L539.3,423.5L553.0,438.2L572.4,461.8L577.3,473.7L578.7,487.1L577.9,554.2L580.0,590.0L577.6,619.6Z", "lx": 482.4, "ly": 520.7}, {"name": "ปลาปาก", "d": "M466.3,641.2L458.6,662.0L448.1,670.5L445.4,679.2L442.1,687.2L422.1,696.5L421.5,690.7L415.7,691.0L411.6,684.4L407.0,685.9L404.2,683.3L398.3,686.5L396.9,682.9L389.7,680.7L385.0,680.5L384.5,682.7L375.1,678.7L369.9,665.2L362.3,667.7L354.1,669.5L340.5,666.5L321.5,654.2L309.6,651.1L304.6,650.1L297.2,645.7L298.0,633.6L299.2,619.9L307.8,612.1L316.5,591.7L328.2,577.8L321.2,573.3L321.5,567.5L308.1,550.6L306.1,531.1L315.2,526.0L315.5,520.3L347.6,546.6L356.7,547.1L360.4,550.9L375.8,555.0L381.9,552.7L384.0,551.6L397.8,543.9L406.8,546.9L419.0,553.4L435.2,548.5L463.2,551.2L467.0,535.3L475.4,532.6L475.3,526.4L482.0,514.7L487.1,512.3L490.0,514.5L495.4,537.3L496.5,546.5L492.7,568.7L487.6,576.5L492.5,585.5L496.8,590.6L475.7,613.8L476.8,627.5L471.5,638.2L466.3,641.2Z", "lx": 398.2, "ly": 606.3}]};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='qmarket-nkp-v1';
+const DIST=['เมืองนครพนม','ท่าอุเทน','ธาตุพนม','นาแก','นาทม','นาหว้า','บ้านแพง','ปลาปาก','โพนสวรรค์','เรณูนคร','วังยาง','ศรีสงคราม'];
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const MONF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const thd=s=>{const d=pd(s);return d?`${d.getDate()} ${MON[d.getMonth()]} ${String(d.getFullYear()+543).slice(2)}`:'-'};
+const fy=today.getFullYear()+543+(today.getMonth()>=9?1:0);
+
+/* sheet reading */
+function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);out.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
+function toDate(s){s=String(s||'').trim();if(!s)return'';let m;
+  if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return iso(+m[1]>2400?m[1]-543:+m[1],+m[2],+m[3]);
+  if(m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/)){let y=+m[3];if(y<100)y+=y>50?2500:2000;if(y>2400)y-=543;return iso(y,+m[2],+m[1])}
+  const i=MONF.findIndex(x=>s.includes(x)),j=i<0?MON.findIndex(x=>s.includes(x)):i;
+  if(j>=0&&(m=s.match(/(\d{1,2})\D+?(\d{2,4})\s*$/))){let y=+m[2];if(y<100)y+=2500;if(y>2400)y-=543;return iso(y,j+1,+m[1])}
+  return''}
+const geoPolys=GEO.districts.map(d=>({name:d.name,rings:d.d.split('M').filter(Boolean).map(r=>r.replace('Z','').split('L').map(p=>p.split(',').map(Number)))}));
+const proj=(lat,lon)=>[(lon-GEO.minx)*GEO.k*GEO.s+GEO.pad,(GEO.maxy-lat)*GEO.s+GEO.pad];
+function pip(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function geoAmp(lat,lon){if(!inProv({lat,lon}))return'';const[x,y]=proj(lat,lon);const p=geoPolys.find(p=>p.rings.some(r=>pip(x,y,r)));return p?p.name:''}
+function ampOf(a,lat,lon){a=String(a||'').replace(/\s+/g,' ');const m=a.match(/(?:อำเภอ|อ\.)\s*([ก-๙]+)/);
+  if(m){const c=m[1]==='เมือง'?'เมืองนครพนม':m[1];const d=DIST.find(d=>c===d||c.startsWith(d));if(d)return d}
+  for(const d of DIST)if(d!=='เมืองนครพนม'&&a.includes(d))return d;
+  if(/อ\.?\s*เมือง|อำเภอ\s*เมือง/.test(a))return'เมืองนครพนม';
+  return geoAmp(lat,lon)||(/เมือง/.test(a)?'เมืองนครพนม':'')}
+const tambonOf=a=>{const m=String(a||'').match(/(?:ตำบล|ต\.)\s*([ก-๙]+)/);return m?m[1]:''};
+function fromValues(v){
+  let h=0;while(h<v.length&&!v[h].some(c=>String(c).trim()==='ชื่อร้าน'))h++;
+  if(h>=v.length)throw new Error('ไม่พบหัวคอลัมน์ ชื่อร้าน ในชีต');
+  const H=v[h].map(x=>String(x).trim()),col=n=>H.findIndex(x=>x===n),g=(r,n)=>{const i=col(n);return i<0?'':String(r[i]??'').trim()};
+  const out=[];let last=null,auto=1000;
+  for(const r of v.slice(h+1)){
+    const name=g(r,'ชื่อร้าน'),idS=g(r,'ลำดับที่'),prods=g(r,'สินค้า Q').split(/[,\n;]+/).map(s=>s.trim()).filter(Boolean);
+    if(!name){if(last&&!idS)last.products.push(...prods);continue}
+    const lat=parseFloat(g(r,'ละติจูด'))||0,lon=parseFloat(g(r,'ลองจิจูด'))||0,addr=g(r,'ที่อยู่').replace(/^ที่อยู่\s*:\s*/,'');
+    last={id:parseInt(idS)||++auto,name,addr,tambon:tambonOf(addr),amp:ampOf(addr,lat,lon),phone:/^-*$/.test(g(r,'โทรศัพท์'))?'':g(r,'โทรศัพท์'),cert:g(r,'การรับรอง'),type:g(r,'ประเภท')||'อื่น ๆ',std:g(r,'มาตรฐาน'),agency:g(r,'หน่วยรับรอง'),source:/^-*$/.test(g(r,'แหล่งผลิต'))?'':g(r,'แหล่งผลิต'),certDate:toDate(g(r,'วันที่รับรอง/ติดตาม')),reportDate:toDate(g(r,'วันที่รายงาน')),expiry:toDate(g(r,'วันที่หมดอายุ')),lat,lon,products:prods};
+    out.push(last)}
+  out.forEach(r=>r.geoAmp=geoAmp(r.lat,r.lon));
+  return out}
+
+let SCRIPT_URL=APPS_SCRIPT_URL;try{SCRIPT_URL=localStorage.getItem(KEY+'-script')||APPS_SCRIPT_URL}catch(e){}
+let rows=SNAPSHOT.map(r=>({...r,addr:r.addr||`ตำบล${r.tambon} อำเภอ${r.amp}`}));rows.forEach(r=>r.geoAmp=geoAmp(r.lat,r.lon));
+let src='snapshot',loadedAt=null,pin='';
+function showSrc(){const el=$('#src');
+  if(src==='loading')el.innerHTML='<span class="dotl"></span>กำลังดึงข้อมูลจากชีต';
+  else if(src==='live')el.innerHTML=`<span class="dotl ok"></span>ข้อมูลสดจากชีต อัปเดตเมื่อ ${loadedAt.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น. <button class="lnk" id="reload">โหลดใหม่</button>`;
+  else el.innerHTML=`<span class="dotl bad"></span>ดึงข้อมูลจากชีตไม่สำเร็จ จึงแสดงข้อมูลสำรองวันที่ 22 ธ.ค. 2569 <button class="lnk" id="reload">ลองใหม่</button>`;}
+async function load(){src='loading';showSrc();
+  try{let v;
+    if(SCRIPT_URL){const r=await fetch(SCRIPT_URL+(SCRIPT_URL.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||'อ่านชีตไม่ได้');v=j.values}
+    else{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&gid=${SHEET_GID}&t=${Date.now()}`);if(!r.ok)throw new Error('HTTP '+r.status);v=parseCSV(await r.text())}
+    const list=fromValues(v);if(!list.length)throw new Error('ชีตว่าง');rows=list;src='live';loadedAt=new Date()}
+  catch(e){console.warn(e);src='snapshot'}
+  showSrc();render()}
+document.addEventListener('click',e=>{if(e.target.id==='reload')load()});
+
+function status(r){const d=pd(r.expiry);if(!d){r._days=null;return'ok'}const days=(d-today)/864e5;r._days=Math.round(days);return days<0?'exp':days<365?'near':'ok'}
+const ST={ok:['รับรองอยู่','var(--green)'],near:['เหลือไม่ถึง 1 ปี','var(--amber)'],exp:['หมดอายุ','var(--red)']};
+function inProv(r){return r.lat>16.7&&r.lat<18.1&&r.lon>103.9&&r.lon<104.9}
+const certLbl=c=>/เก่า|ติดตาม/.test(c)?'ตรวจติดตาม':c?'ร้านใหม่':'-';
+
+let type='',query='',sel='',mode='dist';
+$('#fy').textContent='ปีงบประมาณ '+fy;
+$('#foot').textContent=`ปีงบประมาณ ${fy} · แหล่งสินค้า Q จังหวัดนครพนม · ข้อมูลจากชีต Q MARKET report`;
+function filtered(){const q=query.trim().toLowerCase();return rows.filter(r=>(!type||r.type===type)&&(!q||(r.name+' '+r.products.join(' ')+' '+r.amp+' '+r.tambon).toLowerCase().includes(q)))}
+
+/* map */
+const svg=$('#map');
+let vb={x:0,y:0,w:GEO.W,h:GEO.H};
+function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+setVB();
+function zoom(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2){const w=Math.min(GEO.W*1.2,Math.max(GEO.W/8,vb.w*f));const k=w/vb.w;vb={x:cx-(cx-vb.x)*k,y:cy-(cy-vb.y)*k,w,h:vb.h*k};setVB()}
+$('#zin').onclick=()=>zoom(.7);$('#zout').onclick=()=>zoom(1/.7);
+let drag=null;
+svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y,moved:false}});
+addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();const sc=Math.max(vb.w/r.width,vb.h/r.height);const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){vb.x=drag.vx-dx*sc;vb.y=drag.vy-dy*sc;setVB()}});
+addEventListener('pointerup',()=>{setTimeout(()=>drag=null,0)});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();const sc=Math.max(vb.w/r.width,vb.h/r.height);const ox=(r.width-vb.w/sc)/2,oy=(r.height-vb.h/sc)/2;zoom(e.deltaY<0?.85:1/.85,vb.x+(e.clientX-r.left-ox)*sc,vb.y+(e.clientY-r.top-oy)*sc)},{passive:false});
+const clicked=()=>!(drag&&drag.moved);
+
+function drawMap(list){
+  const cnt={};list.forEach(r=>cnt[r.amp]=(cnt[r.amp]||0)+1);
+  const fill=n=>n?n===1?'var(--d1)':n===2?'var(--d2)':'var(--d3)':'var(--d0)';
+  let h='';
+  for(const d of GEO.districts){const n=cnt[d.name]||0;h+=`<path class="dist${sel===d.name?' sel':''}" data-d="${esc(d.name)}" d="${d.d}" fill="${mode==='dist'?fill(n):'var(--d0)'}"><title>อำเภอ${esc(d.name)} ${n} ราย</title></path>`}
+  for(const d of GEO.districts){const n=cnt[d.name]||0;h+=`<text class="lbl" x="${d.lx}" y="${d.ly}">${esc(d.name)}</text>`;
+    if(mode==='dist'&&n)h+=`<g class="cnt"><circle cx="${d.lx}" cy="${d.ly+14}" r="11"/><text x="${d.lx}" y="${d.ly+18}">${n}</text></g>`}
+  h+=`<text class="note" x="${GEO.W-70}" y="120">สปป.ลาว</text><text class="note" x="${GEO.W-88}" y="330" transform="rotate(70 ${GEO.W-88} 330)">แม่น้ำโขง</text>`;
+  if(mode==='real'){const seen={};
+    for(const r of list){if(!inProv(r))continue;const key=r.lat.toFixed(4)+','+r.lon.toFixed(4);const i=seen[key]=(seen[key]||0)+1;let[x,y]=proj(r.lat,r.lon);if(i>1){const a=i*2.4,rd=3+i*1.3;x+=Math.cos(a)*rd;y+=Math.sin(a)*rd}
+      h+=`<circle class="dot" data-id="${r.id}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${ST[status(r)][1]}"><title>${esc(r.name)}</title></circle>`}}
+  svg.innerHTML=h;
+  $('#hint').textContent=mode==='dist'?'แตะที่อำเภอเพื่อดูรายชื่อ':'แตะจุดเพื่อดูรายละเอียด สีบอกสถานะการรับรอง';
+  $('#legend').innerHTML=(mode==='dist'?[['var(--d0)','ยังไม่มี'],['var(--d1)','1 ราย'],['var(--d2)','2 ราย'],['var(--d3)','3 รายขึ้นไป']].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join(''):'')+Object.values(ST).map(([t,c])=>`<span><i class="c" style="background:${c}"></i>${t}</span>`).join('');
+}
+svg.addEventListener('click',e=>{if(!clicked())return;const dot=e.target.closest('.dot');if(dot)return view(+dot.dataset.id);const p=e.target.closest('path.dist');if(p)pick(p.dataset.d===sel?'':p.dataset.d)});
+$('#mDist').onclick=()=>{mode='dist';$('#mDist').ariaPressed='true';$('#mReal').ariaPressed='false';render()};
+$('#mReal').onclick=()=>{mode='real';$('#mReal').ariaPressed='true';$('#mDist').ariaPressed='false';render()};
+function pick(d){sel=d;render();if(d&&innerWidth<1100)$('.side').scrollIntoView?.({behavior:'smooth'});document.body.classList.remove('nav-open')}
+
+function render(){
+  const list=filtered();rows.forEach(status);
+  const all=rows.length,cnt={};list.forEach(r=>cnt[r.amp]=(cnt[r.amp]||0)+1);
+  const nOk=list.filter(r=>status(r)==='ok').length,nNear=list.filter(r=>status(r)==='near').length,nExp=list.filter(r=>status(r)==='exp').length,nD=DIST.filter(d=>cnt[d]).length,L=list.length||1;
+  $('#stats').innerHTML=[
+   ['แหล่งสินค้า Q','ทั้งหมด','var(--blue)',list.length,'ราย',`จาก ${all} ราย`,list.length/(all||1)],
+   ['อำเภอที่มีแหล่ง','12 อำเภอ','var(--red)',nD,'อำเภอ',Math.round(nD/12*100)+'%',nD/12],
+   ['รับรองอยู่','> 1 ปี','var(--green)',nOk,'ราย',Math.round(nOk/L*100)+'%',nOk/L],
+   ['ใกล้ครบอายุ','< 1 ปี','var(--amber)',nNear,'ราย',Math.round(nNear/L*100)+'%',nNear/L],
+   ['หมดอายุแล้ว','เลยวันหมดอายุ','var(--red)',nExp,'ราย',Math.round(nExp/L*100)+'%',nExp/L]
+  ].map(([t,g,c,v,u,s,p])=>`<div class="stat"><div class="t">${t}<span class="tag" style="background:color-mix(in srgb,${c} 15%,transparent);color:${c}">${g}</span></div><div class="v"><span style="color:var(--ink)"><strong>${v}</strong> ${u}</span><span>${s}</span></div><div class="bar"><i style="width:${Math.round(p*100)}%;background:${c}"></i></div></div>`).join('');
+  const types=[...new Set(rows.map(r=>r.type))].sort((a,b)=>rows.filter(r=>r.type===b).length-rows.filter(r=>r.type===a).length);
+  if(type&&!types.includes(type))type='';
+  $('#chips').innerHTML=[''].concat(types).map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t===type}">${t?esc(t)+' · '+rows.filter(r=>r.type===t).length:'ทุกประเภท'}</button>`).join('');
+  const order=DIST.slice().sort((a,b)=>(cnt[b]||0)-(cnt[a]||0));
+  $('#navCount').textContent=all;
+  $('#navDist').innerHTML=order.map(d=>`<button class="nav${sel===d?' on':''}" data-d="${esc(d)}"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>${esc(d)}<span class="n${cnt[d]?'':' z'}">${cnt[d]||0}</span></button>`).join('');
+  drawMap(list);
+  const max=Math.max(1,...Object.values(cnt));
+  if(!sel){$('#sideT').textContent='แยกตามอำเภอ';$('#sideS').textContent='เลือกอำเภอเพื่อดูรายชื่อ';
+    $('#dlist').innerHTML=order.map(d=>`<li><button data-d="${esc(d)}" ${cnt[d]?'':'disabled'}><div class="dl"><b>อำเภอ${esc(d)}</b><span>${cnt[d]||0} ราย</span></div><div class="bar"><i style="width:${(cnt[d]||0)/max*100}%;background:var(--blue)"></i></div></button></li>`).join('');}
+  else{const L2=list.filter(r=>r.amp===sel).sort((a,b)=>(a.expiry||'9').localeCompare(b.expiry||'9'));$('#sideT').textContent='อำเภอ'+sel;$('#sideS').textContent=L2.length+' ราย เรียงตามวันหมดอายุ';
+    $('#dlist').innerHTML=`<li><button class="back" data-d="">‹ ทุกอำเภอ</button></li>`+L2.map(r=>`<li><button data-id="${r.id}"><div class="it"><span class="s" style="background:${ST[status(r)][1]}"></span><div>${esc(r.name)}<small>${esc(r.type)} · ${esc(r.products.slice(0,3).join(', '))}${r.products.length>3?' …':''}</small><small>หมดอายุ ${thd(r.expiry)}</small></div></div></button></li>`).join('')||'<li style="padding:12px;color:var(--mute)">ไม่มีรายการตามตัวกรองนี้</li>';}
+  const T=list.slice().sort((a,b)=>(a.expiry||'9').localeCompare(b.expiry||'9')||a.id-b.id);
+  $('#tSub').textContent=`${T.length} ราย เรียงตามวันหมดอายุ`;
+  $('#tbl tbody').innerHTML=T.map(r=>{const s=status(r);return`<tr data-id="${r.id}"><td>${esc(r.name)}<small>ลำดับที่ ${r.id}${r.phone?' · '+esc(r.phone):''}</small></td><td>${esc(r.amp||'-')}</td><td><span class="prod">${esc(r.products.join(', '))}</span></td><td>${esc(r.std)}<small>${esc(r.type)}</small></td><td>${thd(r.expiry)}</td><td>${certLbl(r.cert)}</td><td><span class="st ${s}">${s==='ok'?'รับรองอยู่':s==='near'?'ใกล้ครบอายุ':'หมดอายุ'}</span></td><td class="mg"><button data-ed="${r.id}">แก้ไข</button><button data-del="${r.id}">ลบ</button></td></tr>`}).join('')||'<tr><td colspan="8" style="color:var(--mute)">ไม่พบรายการ</td></tr>';
+  const wN=rows.filter(r=>status(r)==='near').sort((a,b)=>a.expiry.localeCompare(b.expiry)),wE=rows.filter(r=>status(r)==='exp').sort((a,b)=>a.expiry.localeCompare(b.expiry));
+  $('#bellN').textContent=wN.length+wE.length;$('#bellN').style.display=wN.length+wE.length?'':'none';
+  $('#bellPop').innerHTML=`<h4>ใกล้ครบอายุ · ${wN.length} ราย</h4>`+wN.map(r=>`<button data-id="${r.id}">${esc(r.name)}<small>หมดอายุ ${thd(r.expiry)} (อีก ${r._days} วัน)</small></button>`).join('')+`<h4 style="color:var(--red);margin-top:12px">หมดอายุแล้ว · ${wE.length} ราย</h4>`+wE.map(r=>`<button data-id="${r.id}">${esc(r.name)}<small>หมดอายุเมื่อ ${thd(r.expiry)}</small></button>`).join('');
+  const chk=[];
+  rows.forEach(r=>{if(!inProv(r))chk.push(`ลำดับที่ ${r.id} ${r.name}: พิกัด ${r.lat}, ${r.lon} อยู่นอกจังหวัดนครพนม จึงไม่แสดงบนแผนที่จริง`)});
+  rows.forEach(r=>{if(r.geoAmp&&r.amp&&r.geoAmp!==r.amp)chk.push(`ลำดับที่ ${r.id} ${r.name}: ที่อยู่ระบุอำเภอ${r.amp} แต่พิกัดตกในเขตอำเภอ${r.geoAmp}`)});
+  rows.forEach(r=>{if(!r.expiry)chk.push(`ลำดับที่ ${r.id} ${r.name}: อ่านวันหมดอายุไม่ได้`)});
+  $('#checks').innerHTML=chk.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>ไม่พบจุดที่ต้องตรวจ</li>';
+  $('#chkN').textContent=chk.length?` · ${chk.length} รายการ`:'';
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const ed=t.closest('[data-ed]');if(ed){e.stopPropagation();return openEdit(+ed.dataset.ed)}
+  const dl=t.closest('[data-del]');if(dl){e.stopPropagation();return askDel(+dl.dataset.del)}
+  const c=t.closest('.chip');if(c){type=c.dataset.t;return render()}
+  const d=t.closest('[data-d]:not(path)');if(d){return pick(d.dataset.d)}
+  const id=t.closest('[data-id]:not(.dot)');if(id&&!t.closest('#map')){$('#bellPop').classList.remove('on');return view(+id.dataset.id)}
+  if(t.closest('[data-close]'))t.closest('dialog').close();
+  if(!t.closest('#bell')&&!t.closest('#bellPop'))$('#bellPop').classList.remove('on');
+});
+$('#bell').onclick=()=>$('#bellPop').classList.toggle('on');
+$('#menuBtn').onclick=()=>document.body.classList.toggle('nav-open');
+$('#q').addEventListener('input',e=>{query=e.target.value;render()});
+$('#fsBtn').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){}};
+$('#navMap').onclick=()=>{sel='';render()};
+
+function view(id){
+  const r=rows.find(x=>x.id===id);if(!r)return;const s=status(r);
+  $('#vT').textContent=r.name;
+  const loc=inProv(r)?`<a href="https://www.google.com/maps?q=${r.lat},${r.lon}" target="_blank" rel="noopener">เปิดใน Google Maps</a> <small style="color:var(--mute)">${r.lat}, ${r.lon}</small>`:`<span style="color:var(--red)">พิกัดในชีตอยู่นอกจังหวัด (${esc(r.lat)}, ${esc(r.lon)})</span>`;
+  const left=r._days==null?'':s==='exp'?'หมดอายุแล้วเมื่อ '+thd(r.expiry):'หมดอายุ '+thd(r.expiry)+' (อีก '+r._days+' วัน)';
+  $('#vB').innerHTML=`<p style="margin:0 0 12px"><span class="st ${s}">${ST[s][0]}</span> ${left}</p>
+  <dl class="kv"><dt>ที่อยู่</dt><dd>${esc(r.addr||'-')}</dd><dt>อำเภอ</dt><dd>${esc(r.amp||'-')}</dd><dt>เบอร์โทร</dt><dd>${r.phone?`<a href="tel:${esc(r.phone.replace(/[^0-9+]/g,''))}">${esc(r.phone)}</a>`:'-'}</dd><dt>ประเภท</dt><dd>${esc(r.type)}</dd><dt>มาตรฐาน</dt><dd>${esc(r.std||'-')}</dd><dt>หน่วยรับรอง</dt><dd>${esc(r.agency||'-')}</dd><dt>แหล่งผลิต</dt><dd>${esc(r.source||'-')}</dd><dt>การตรวจ</dt><dd>${esc(r.cert||'-')}</dd><dt>วันที่รับรอง</dt><dd>${thd(r.certDate)}</dd>${r.reportDate?`<dt>วันที่รายงาน</dt><dd>${thd(r.reportDate)}</dd>`:''}<dt>ตำแหน่ง</dt><dd>${loc}</dd></dl>
+  <div class="sec" style="margin-top:14px">สินค้า Q ${r.products.length} รายการ</div><div class="pl">${r.products.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`;
+  $('#vF').innerHTML=(document.body.classList.contains('edit')?`<button class="btn" data-del="${r.id}">ลบ</button><button class="btn" data-ed="${r.id}">แก้ไข</button>`:'')+`<button class="btn p" data-close>ปิด</button>`;
+  const d=$('#dView');d.open||d.showModal();
+}
+$('#vF').addEventListener('click',e=>{if(e.target.closest('[data-ed],[data-del]'))$('#dView').close()},true);
+
+/* edit mode: writes go to the sheet through Apps Script */
+const setEdit=on=>{document.body.classList.toggle('edit',on);$('#editBtn .tx').textContent=on?'กำลังแก้ไข':'แก้ไขข้อมูล'};
+$('#editBtn').onclick=()=>{if(document.body.classList.contains('edit'))return setEdit(false);if(!SCRIPT_URL){$('#cUrl').value='';$('#dConnect').showModal();return}$('#lPin').value='';$('#lErr').textContent='';$('#dLogin').showModal()};
+$('#exitEdit').onclick=()=>{pin='';setEdit(false)};
+$('#disconnect').onclick=()=>{try{localStorage.removeItem(KEY+'-script')}catch(e){}SCRIPT_URL=APPS_SCRIPT_URL;pin='';setEdit(false);load()};
+async function post(body){const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pin})});const j=await r.json();if(!j.ok)throw new Error(j.error||'บันทึกไม่สำเร็จ');return j}
+$('#fConnect').addEventListener('submit',e=>{e.preventDefault();const u=$('#cUrl').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){$('#cErr').textContent='ใส่ URL ที่ลงท้ายด้วย /exec จาก Apps Script';return}
+  SCRIPT_URL=u;try{localStorage.setItem(KEY+'-script',u)}catch(e){}$('#dConnect').close();load();$('#lPin').value='';$('#lErr').textContent='';$('#dLogin').showModal()});
+$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();pin=$('#lPin').value;$('#lErr').textContent='กำลังตรวจรหัส';
+  try{await post({action:'login'});$('#dLogin').close();setEdit(true)}catch(err){pin='';$('#lErr').textContent=err.message||'เชื่อมต่อไม่สำเร็จ'}});
+let editing=null;
+const F=['Name','Addr','Phone','Source','Lat','Lon','Type','Std','Agency','Cert','CertDate','Expiry'];
+function openEdit(id){editing=id||null;const r=rows.find(x=>x.id===id)||{};$('#eT').textContent=id?'แก้ไขรายการ':'เพิ่มรายการ';$('#eErr').textContent='';
+  const m={Name:r.name,Addr:r.addr,Phone:r.phone,Source:r.source,Lat:r.lat||'',Lon:r.lon||'',Type:r.type||'ข้าว',Std:r.std,Agency:r.agency,Cert:r.cert||'ร้านใหม่',CertDate:r.certDate,Expiry:r.expiry};
+  F.forEach(k=>$('#f'+k).value=m[k]??'');$('#fProducts').value=(r.products||[]).join('\n');$('#fPaste').value='';$('#dEdit').showModal()}
+$('#add1').onclick=$('#add2').onclick=()=>openEdit(0);
+$('#fPaste').addEventListener('input',e=>{const m=e.target.value.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);if(m){$('#fLat').value=m[1];$('#fLon').value=m[2]}});
+$('#fEdit').addEventListener('submit',async e=>{e.preventDefault();
+  const v=k=>$('#f'+k).value.trim();let exp=v('Expiry');
+  if(!exp&&v('CertDate')){const d=pd(v('CertDate'));exp=iso(d.getFullYear()+3,d.getMonth()+1,d.getDate())}
+  const rec={name:v('Name'),addr:v('Addr'),phone:v('Phone'),source:v('Source'),lat:v('Lat'),lon:v('Lon'),type:v('Type'),std:v('Std'),agency:v('Agency'),cert:v('Cert'),certDate:v('CertDate'),expiry:exp,products:$('#fProducts').value.split('\n').map(s=>s.trim()).filter(Boolean)};
+  const b=$('#fEdit button[type=submit]');b.disabled=true;$('#eErr').textContent='กำลังบันทึกลงชีต';
+  try{await post(editing?{action:'update',id:editing,record:rec}:{action:'add',record:rec});$('#dEdit').close();await load()}catch(err){$('#eErr').textContent=err.message||'บันทึกไม่สำเร็จ'}finally{b.disabled=false}});
+let delId=null;
+function askDel(id){delId=id;const r=rows.find(x=>x.id===id);$('#delB').textContent=r?r.name:'';$('#delErr').textContent='';$('#dDel').showModal()}
+$('#delOk').onclick=async()=>{$('#delErr').textContent='กำลังลบจากชีต';try{await post({action:'delete',id:delId});$('#dDel').close();await load()}catch(err){$('#delErr').textContent=err.message||'ลบไม่สำเร็จ'}};
+
+addEventListener('claude:export',e=>e.detail.setRows('#tbl',filtered().map(r=>({'ลำดับที่':r.id,'ชื่อ':r.name,'ที่อยู่':r.addr,'อำเภอ':r.amp,'เบอร์โทร':r.phone,'ประเภท':r.type,'มาตรฐาน':r.std,'หน่วยรับรอง':r.agency,'สินค้า Q':r.products.join(', '),'วันหมดอายุ':thd(r.expiry),'การตรวจ':r.cert,'สถานะ':ST[status(r)][0],'ละติจูด':r.lat,'ลองจิจูด':r.lon}))));
+render();load();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
