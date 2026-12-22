@@ -5,13 +5,13 @@
  * Deploy > New deployment > Web app: Execute as = Me, Who has access = Anyone
  */
 const SHEET_GID = 0;
-const VERSION = '2026-12-22-photos';
-const PHOTO_FOLDER = 'QMarket รูปสินค้า';
+const VERSION = '2026-12-22-photos-folder';
+// โฟลเดอร์ Drive ที่ใช้เก็บรูปสินค้า (รหัสจากลิงก์โฟลเดอร์)
+const PHOTO_FOLDER_ID = '1eVJUMRfAU8VjJgi794OdTUqHN02FRls4';
 
-// เก็บรูปที่อัปโหลดไว้ในโฟลเดอร์ Drive และเปิดให้ทุกคนที่มีลิงก์ดูได้
+// เก็บรูปที่อัปโหลดไว้ในโฟลเดอร์นี้ และเปิดให้ทุกคนที่มีลิงก์ดูได้
 function folder_() {
-  const it = DriveApp.getFoldersByName(PHOTO_FOLDER);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER);
+  return DriveApp.getFolderById(PHOTO_FOLDER_ID);
 }
 function savePhoto_(dataUrl, name) {
   const m = String(dataUrl).match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
@@ -33,8 +33,7 @@ function json_(o) {
 
 // กด เรียกใช้ ที่ฟังก์ชันนี้หนึ่งครั้งใน Apps Script เพื่ออนุญาตให้ใช้ Drive สำหรับเก็บรูป
 function authorize() {
-  folder_();
-  Logger.log('อนุญาตแล้ว');
+  Logger.log('โฟลเดอร์รูป: ' + folder_().getName());
 }
 
 // อ่านข้อมูลทั้งชีต (ค่าตามที่เห็นในเซลล์)
