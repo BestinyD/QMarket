@@ -5,22 +5,6 @@
  * Deploy > New deployment > Web app: Execute as = Me, Who has access = Anyone
  */
 const SHEET_GID = 0;
-const PHOTO_FOLDER = 'QMarket รูปสินค้า';
-
-// เก็บรูปที่อัปโหลดไว้ในโฟลเดอร์ Drive และเปิดให้ทุกคนที่มีลิงก์ดูได้
-function folder_() {
-  const it = DriveApp.getFoldersByName(PHOTO_FOLDER);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER);
-}
-function savePhoto_(dataUrl, name) {
-  const m = String(dataUrl).match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
-  if (!m) throw new Error('ไฟล์รูปไม่ถูกต้อง');
-  const bytes = Utilities.base64Decode(m[2]);
-  if (bytes.length > 5 * 1024 * 1024) throw new Error('รูปใหญ่เกิน 5 MB');
-  const file = folder_().createFile(Utilities.newBlob(bytes, m[1], name + '.jpg'));
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  return 'https://drive.google.com/file/d/' + file.getId() + '/view';
-}
 
 function sheet_() {
   const ss = SpreadsheetApp.getActive();
@@ -81,14 +65,7 @@ function doPost(e) {
       set('วันที่หมดอายุ', toDate(r.expiry));
       set('ละติจูด', r.lat === '' ? '' : Number(r.lat));
       set('ลองจิจูด', r.lon === '' ? '' : Number(r.lon));
-      if (r.photos) {
-        const urls = r.photos.slice(0, 4).map((p, i) => p.url ? String(p.url) : savePhoto_(p.data, (r.name || 'รูป') + ' ' + (i + 1)));
-        set('รูปสินค้า', urls.join('\n'));
-      }
     };
-
-    const wantsPhotos = b.record && b.record.photos && b.record.photos.length;
-    if (wantsPhotos && C('รูปสินค้า') < 0) return json_({ ok: false, error: 'ยังไม่มีคอลัมน์ รูปสินค้า ในชีต' });
 
     if (b.action === 'add') {
       const ids = v.slice(h + 1).map(r => parseInt(r[ID], 10)).filter(n => !isNaN(n));
