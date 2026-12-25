@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+<defs>
+<g id="chili" stroke-linejoin="round"><path d="M-28-14Q-10 22 34 20 8 38-18 20-36 6-38-10Z" fill="#d8392b"/><path d="M-26-6Q-10 18 14 21" fill="none" stroke="#f0806c" stroke-width="3" stroke-linecap="round"/><path d="M-40-8q-2-10 6-10t8 6q-6 8-14 4Z" fill="#5d9a45"/><path d="M-35-17q0-10-8-14" fill="none" stroke="#5d9a45" stroke-width="4" stroke-linecap="round"/></g>
+<g id="lime" stroke-linejoin="round"><circle r="24" fill="#8fbf46"/><circle r="19.5" fill="#f4f8d6"/><path d="M0-3 6-15Q0-19-6-15Z" fill="#b9d968" transform="rotate(0)"/><path d="M0-3 6-15Q0-19-6-15Z" fill="#b9d968" transform="rotate(45)"/><path d="M0-3 6-15Q0-19-6-15Z" fill="#b9d968" transform="rotate(90)"/><path d="M0-3 6-15Q0-19-6-15Z" fill="#b9d968" transform="rotate(135)"/><path d="M0-3 6-15Q0-19-6-15Z" fill="#b9d968" transform="rotate(180)"/><path d="M0-3 6-15Q0-19-6-15Z" fill="#b9d968" transform="rotate(225)"/><path d="M0-3 6-15Q0-19-6-15Z" fill="#b9d968" transform="rotate(270)"/><path d="M0-3 6-15Q0-19-6-15Z" fill="#b9d968" transform="rotate(315)"/></g>
+<g id="basil" stroke-linejoin="round"><path d="M0 30Q2 0 0-10" stroke="#4f8f3c" stroke-width="4" fill="none"/><path d="M0-8Q-20-22 0-46 20-22 0-8Z" fill="#6aa84f"/><path d="M0 8Q-34 8-36-18-6-18 0 8Z" fill="#5d9a45"/><path d="M0 10Q34 10 36-16 6-16 0 10Z" fill="#7bb75e"/><path d="M0-12V-38M-4 4-28-12M4 6 28-10" stroke="#3f7a30" stroke-width="2"/></g>
+<g id="tomato" stroke-linejoin="round"><circle r="22" fill="#e04b38"/><path d="M-13-6q3-8 10-9" stroke="#f59a86" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M0-22 5-13 16-16 9-8 12 0 0-6-12 0-9-8-16-16-5-13Z" fill="#5d9a45"/></g>
+<g id="leaf" stroke-linejoin="round"><path d="M-6-3Q0-12 9-7 4 4-6-3Z" fill="#8fbf46"/></g>
+<g id="dot" stroke-linejoin="round"><circle r="4" fill="#eab96c"/></g>
+<g id="lychee" stroke-linejoin="round"><path d="M0-52Q-6-30-24-12M0-52Q4-30 20-12M0-52V12" fill="none" stroke="#8a5a33" stroke-width="4"/><path d="M0-46Q-38-64-50-34-24-24 0-46Z" fill="#5d9a45"/><path d="M0-46Q36-68 50-40 26-24 0-46Z" fill="#7bb75e"/><circle cx="-24" cy="2" r="19" fill="#d8475a"/><circle cx="-30" cy="-5" r="5" fill="#ee8a94"/><g fill="#b03044"><circle cx="-19" cy="-1" r="2"/><circle cx="-27" cy="9" r="2"/><circle cx="-16" cy="10" r="2"/><circle cx="-35" cy="5" r="2"/></g><circle cx="22" cy="2" r="19" fill="#d8475a"/><circle cx="16" cy="-5" r="5" fill="#ee8a94"/><g fill="#b03044"><circle cx="27" cy="-1" r="2"/><circle cx="19" cy="9" r="2"/><circle cx="30" cy="10" r="2"/><circle cx="11" cy="5" r="2"/></g><circle cx="-2" cy="28" r="21" fill="#d8475a"/><circle cx="-8" cy="21" r="5" fill="#ee8a94"/><g fill="#b03044"><circle cx="3" cy="25" r="2"/><circle cx="-5" cy="35" r="2"/><circle cx="6" cy="36" r="2"/><circle cx="-13" cy="31" r="2"/></g></g>
+<g id="pine" stroke-linejoin="round"><g fill="#5d9a45"><path d="M0-18Q-34-30-36-58-12-48 0-18Z"/><path d="M0-18Q34-30 36-58 12-48 0-18Z"/><path fill="#7bb75e" d="M0-14Q-20-44 0-76 20-44 0-14Z"/></g><ellipse cy="20" rx="32" ry="40" fill="#f0b13a"/><path d="M-30 8 16 56M-26-6 28 44M-8-18 32 22M30 8-16 56M26-6-28 44M8-18-32 22" stroke="#c9822a" stroke-width="3"/></g>
+<g id="rice" stroke-linejoin="round"><g fill="none" stroke="#7f9a3c" stroke-width="4" stroke-linecap="round"><path d="M-4 62Q-8 0-32-40M0 62Q0 0 2-52M4 62Q10 6 36-34"/></g><g transform="translate(-34 -42) rotate(-28)" fill="#e6b03e"><ellipse cy="-14" rx="5.5" ry="10"/><ellipse cx="-8" cy="0" rx="5" ry="10" transform="rotate(-20 -8 0)"/><ellipse cx="8" cy="0" rx="5" ry="10" transform="rotate(20 8 0)"/><ellipse cx="-7" cy="17" rx="5" ry="10" transform="rotate(-20 -7 17)"/><ellipse cx="7" cy="17" rx="5" ry="10" transform="rotate(20 7 17)"/></g><g transform="translate(2 -54) rotate(0)" fill="#e6b03e"><ellipse cy="-14" rx="5.5" ry="10"/><ellipse cx="-8" cy="0" rx="5" ry="10" transform="rotate(-20 -8 0)"/><ellipse cx="8" cy="0" rx="5" ry="10" transform="rotate(20 8 0)"/><ellipse cx="-7" cy="17" rx="5" ry="10" transform="rotate(-20 -7 17)"/><ellipse cx="7" cy="17" rx="5" ry="10" transform="rotate(20 7 17)"/></g><g transform="translate(38 -36) rotate(30)" fill="#e6b03e"><ellipse cy="-14" rx="5.5" ry="10"/><ellipse cx="-8" cy="0" rx="5" ry="10" transform="rotate(-20 -8 0)"/><ellipse cx="8" cy="0" rx="5" ry="10" transform="rotate(20 8 0)"/><ellipse cx="-7" cy="17" rx="5" ry="10" transform="rotate(-20 -7 17)"/><ellipse cx="7" cy="17" rx="5" ry="10" transform="rotate(20 7 17)"/></g><path d="M-14 34H14V44H-14Z" fill="#c9693f"/></g>
+<g id="basket" stroke-linejoin="round"><path d="M-40-8Q-36-60 0-60T40-8" fill="none" stroke="#8d5a24" stroke-width="7"/><g transform="translate(-20 -14) scale(.5)"><circle r="38" fill="#8cc06a"/><path d="M-36-10Q-20-44 12-36 44-18 34 18 10 44-20 34-44 18-36-10Z" fill="#b4db8c"/><path d="M0 36V-20M0 14Q-22 6-26-14M0 14Q22 6 26-14M0-6Q-10-12-12-26M0-6Q10-12 12-26" fill="none" stroke="#eef8dc" stroke-width="4" stroke-linecap="round"/></g><circle cx="6" cy="-14" r="15" fill="#e04b38"/><g transform="translate(27 -14) rotate(35) scale(.5)"><path d="M0-22Q-22-34-16-54-2-46 0-22ZM0-22Q22-34 16-54 2-46 0-22ZM0-22Q-7-46 0-62 7-46 0-22Z" fill="#5d9a45"/><path d="M-18-18Q0-32 18-18 14 26 0 54-14 26-18-18Z" fill="#ef8130"/><path d="M-15 0H-3M4 12H13M-9 24H0" stroke="#c75f1c" stroke-width="3" stroke-linecap="round"/></g><path d="M-54-8H54L42 46Q0 54-42 46Z" fill="#cf9848"/><path d="M-50 10H50M-46 28H46M-28-8-22 48M0-8V50M28-8 22 48" stroke="#a87230" stroke-width="3"/><rect x="-58" y="-13" width="116" height="11" rx="5" fill="#8d5a24"/></g>
+<g id="cow" stroke-linejoin="round"><path d="M-30-34Q-52-40-48-62-34-52-18-42ZM30-34Q52-40 48-62 34-52 18-42Z" fill="#efe2c4"/><path d="M-30-24Q-64-34-66-14-46 2-28-8ZM30-24Q64-34 66-14 46 2 28-8Z" fill="#8a5a33"/><path d="M-32-32Q0-50 32-32 34 4 24 26H-24Q-34 4-32-32Z" fill="#b57a45"/><path d="M-9-40Q0-44 9-40 12-10 0 8-12-10-9-40Z" fill="#f4e3c8"/><ellipse cy="30" rx="31" ry="21" fill="#efc7a6"/><circle cx="-11" cy="28" r="4" fill="#7c4a2a"/><circle cx="11" cy="28" r="4" fill="#7c4a2a"/><path d="M-10 40Q0 46 10 40" fill="none" stroke="#7c4a2a" stroke-width="3" stroke-linecap="round"/><circle cx="-18" cy="-8" r="5" fill="#2e1d0d"/><circle cx="18" cy="-8" r="5" fill="#2e1d0d"/></g>
+<g id="pla" stroke-linejoin="round"><path d="M-62 0Q-26-40 28-10L62-32Q52 0 62 32L28 10Q-26 40-62 0Z" fill="#7fa9b8"/><path d="M-62 0Q-26 40 28 10L62 32Q56 14 56 0Z" fill="#a9c8d1"/><path d="M-30-16Q-18 0-30 16" fill="none" stroke="#54808f" stroke-width="3.5"/><circle cx="-43" cy="-4" r="4.5" fill="#22343b"/><path d="M-12-8q7 8 0 16M4-8q7 8 0 16M18-6q5 6 0 12" fill="none" stroke="#54808f" stroke-width="3"/></g>
+<g id="jicama" stroke-linejoin="round"><path d="M0-24Q-24-34-30-56-6-52 0-24ZM0-24Q22-36 30-54 6-54 0-24Z" fill="#5d9a45"/><path d="M0-28Q44-30 46 6 40 40 0 48-40 40-46 6-44-30 0-28Z" fill="#e6cfa0"/><path d="M0-28Q-14 6 0 48M0-28Q18 6 0 48M-40-8Q-20 0-8-4M12 18Q28 18 40 12" fill="none" stroke="#c4a468" stroke-width="3"/></g>
+</defs>
+<use href="#lychee" transform="translate(90 100) rotate(0) scale(1)"/>
+<use href="#pla" transform="translate(300 80) rotate(-8) scale(0.95)"/>
+<use href="#pine" transform="translate(520 110) rotate(0) scale(1)"/>
+<use href="#rice" transform="translate(195 275) rotate(6) scale(0.95)"/>
+<use href="#cow" transform="translate(410 285) rotate(6) scale(1)"/>
+<use href="#basket" transform="translate(-40 325) rotate(0) scale(0.95)"/>
+<use href="#basket" transform="translate(600 325) rotate(0) scale(0.95)"/>
+<use href="#pine" transform="translate(85 480) rotate(0) scale(1)"/>
+<use href="#jicama" transform="translate(300 470) rotate(0) scale(0.95)"/>
+<use href="#lychee" transform="translate(505 510) rotate(0) scale(0.95)"/>
+<use href="#basil" transform="translate(195 130) rotate(-25) scale(0.72)"/>
+<use href="#tomato" transform="translate(410 165) rotate(12) scale(0.72)"/>
+<use href="#lime" transform="translate(75 265) rotate(-1) scale(0.72)"/>
+<use href="#chili" transform="translate(300 345) rotate(-14) scale(0.72)"/>
+<use href="#basil" transform="translate(500 395) rotate(23) scale(0.72)"/>
+<use href="#tomato" transform="translate(395 565) rotate(10) scale(0.72)"/>
+<use href="#lime" transform="translate(195 570) rotate(-3) scale(0.72)"/>
+<use href="#chili" transform="translate(405 20) rotate(-16) scale(0.72)"/>
+<use href="#chili" transform="translate(405 660) rotate(-16) scale(0.72)"/>
+<use href="#basil" transform="translate(300 195) rotate(21) scale(0.72)"/>
+<use href="#tomato" transform="translate(190 400) rotate(8) scale(0.72)"/>
+<use href="#lime" transform="translate(-28 215) rotate(-5) scale(0.72)"/>
+<use href="#lime" transform="translate(612 215) rotate(-5) scale(0.72)"/>
+<use href="#dot" transform="translate(245 205) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(350 395) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(480 215) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(145 345) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(420 440) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(610 440) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(20 170) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(225 20) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(595 20) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(290 600) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(30 600) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(10 390) rotate(0) scale(1)"/>
+<use href="#dot" transform="translate(650 390) rotate(0) scale(1)"/>
+<use href="#leaf" transform="translate(440 375) rotate(0) scale(1.4)"/>
+<use href="#leaf" transform="translate(250 390) rotate(60) scale(1.4)"/>
+<use href="#leaf" transform="translate(140 205) rotate(20) scale(1.4)"/>
+<use href="#leaf" transform="translate(600 590) rotate(10) scale(1.4)"/>
+</svg>
