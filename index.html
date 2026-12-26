@@ -121,7 +121,7 @@ td small{color:var(--mute);display:block;font-size:13px}
 .mg{display:none}body.edit .mg{display:table-cell}
 .mg button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:36px;padding:0 10px;font-size:14px;margin:2px}
 .prod{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:340px}
-.addbtn{display:none}body.edit .addbtn{display:inline-flex}
+.addbtn{display:none}body.edit .addbtn{display:inline-flex;align-items:center}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 16px}
 .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.d{background:var(--red);border-color:var(--red);color:#fff}
@@ -219,7 +219,7 @@ html{background:var(--bg)}body{background:none}
     </section>
   </div>
   <section class="card tablecard" id="all">
-    <div class="ch"><div><h2>รายชื่อแหล่งสินค้า Q ทั้งหมด</h2><p id="tSub"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="exportBtn" type="button" style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>รายงาน PDF</button><button class="btn p addbtn" id="add2">+ เพิ่มรายการ</button></div></div>
+    <div class="ch"><div><h2>รายชื่อแหล่งสินค้า Q ทั้งหมด</h2><p id="tSub"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn addbtn" id="exportBtn" type="button" style="align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>รายงาน PDF</button><button class="btn p addbtn" id="add2">+ เพิ่มรายการ</button></div></div>
     <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>ชื่อ</th><th>อำเภอ</th><th>สินค้า Q</th><th>มาตรฐาน</th><th>วันหมดอายุ</th><th>การตรวจ</th><th>สถานะ</th><th class="mg">จัดการ</th></tr></thead><tbody></tbody></table></div>
   </section>
   <details class="card check"><summary>ข้อมูลในชีตที่ควรตรวจ<span id="chkN"></span></summary><ul id="checks"></ul></details>
@@ -365,6 +365,7 @@ async function load(){const seq=++loadSeq;src='loading';showSrc();$('#loadbar').
 document.addEventListener('click',e=>{if(e.target.id==='reload')load()});
 /* รายงาน PDF: ชื่อร้าน อำเภอ สินค้า วันที่หมดอายุ (ตามตัวกรองที่เลือกอยู่) */
 $('#exportBtn').onclick=async()=>{
+  if(!document.body.classList.contains('edit'))return;
   if(src==='loading')return toast('กำลังดึงข้อมูลล่าสุดจากชีต รอสักครู่แล้วกดอีกครั้ง');
   const T=filtered(),live=src==='live',b=$('#exportBtn');if(!T.length)return toast('ไม่มีรายการให้ส่งออก');
   b.disabled=true;
