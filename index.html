@@ -167,6 +167,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 html{background:var(--bg)}body{background:none}
 .crumb,main h1{width:fit-content}
 .crumb,main h1,#foot{background:var(--halo);box-shadow:0 0 8px 6px var(--halo);border-radius:6px}
+/* เมนูเลือกรูปแบบรายงาน */
+#exportBox{position:relative}
+#exportMenu{position:absolute;right:0;top:calc(100% + 6px);z-index:15;min-width:max(100%,150px);padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+#exportMenu[hidden]{display:none}
+#exportMenu button{display:block;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:start;white-space:nowrap;cursor:pointer}
+#exportMenu button:hover,#exportMenu button:focus-visible{background:var(--blueSoft)}
+@media(max-width:600px){#exportMenu{right:auto;left:0}}
 /* จบพื้นหลัง */
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -219,7 +226,7 @@ html{background:var(--bg)}body{background:none}
     </section>
   </div>
   <section class="card tablecard" id="all">
-    <div class="ch"><div><h2>รายชื่อแหล่งสินค้า Q ทั้งหมด</h2><p id="tSub"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn addbtn" id="exportBtn" type="button" style="align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>รายงาน PDF</button><button class="btn p addbtn" id="add2">+ เพิ่มรายการ</button></div></div>
+    <div class="ch"><div><h2>รายชื่อแหล่งสินค้า Q ทั้งหมด</h2><p id="tSub"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><div id="exportBox" class="addbtn"><button class="btn" id="exportBtn" type="button" aria-haspopup="menu" aria-expanded="false" style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>รายงาน<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="exportMenu" role="menu" aria-label="เลือกรูปแบบรายงาน" hidden><button type="button" role="menuitem" data-kind="pdf">ไฟล์ PDF</button><button type="button" role="menuitem" data-kind="xlsx">ไฟล์ Excel</button></div></div><button class="btn p addbtn" id="add2">+ เพิ่มรายการ</button></div></div>
     <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>ชื่อ</th><th>อำเภอ</th><th>สินค้า Q</th><th>มาตรฐาน</th><th>วันหมดอายุ</th><th>การตรวจ</th><th>สถานะ</th><th class="mg">จัดการ</th></tr></thead><tbody></tbody></table></div>
   </section>
   <details class="card check"><summary>ข้อมูลในชีตที่ควรตรวจ<span id="chkN"></span></summary><ul id="checks"></ul></details>
@@ -272,6 +279,7 @@ html{background:var(--bg)}body{background:none}
 
 <script src="config.js"></script>
 <script src="export-pdf.js"></script>
+<script src="export-xlsx.js"></script>
 <script>
 /* ตั้งค่า: SHEET_ID คือรหัสชีต ส่วน APPS_SCRIPT_URL ใส่ URL /exec ของ Apps Script เพื่อเปิดการแก้ไขลงชีต */
 const SHEET_ID='1ZvJQ7uLlDVk48q052ED32Uml0npg5DMxsAWqpGDKqgY';
@@ -363,17 +371,16 @@ async function load(){const seq=++loadSeq;src='loading';showSrc();$('#loadbar').
   for(const[name,fn]of tries){try{const values=await fn();if(seq!==loadSeq)return;useValues(values,name);break}catch(e){console.warn(name,e)}}
   if(seq!==loadSeq)return;$('#loadbar').classList.remove('on');showSrc();render()}
 document.addEventListener('click',e=>{if(e.target.id==='reload')load()});
-/* รายงาน PDF: ชื่อร้าน อำเภอ สินค้า วันที่หมดอายุ (ตามตัวกรองที่เลือกอยู่) */
-$('#exportBtn').onclick=async()=>{
+/* รายงาน PDF / Excel: ชื่อร้าน อำเภอ สินค้า วันที่หมดอายุ (ตามตัวกรองที่เลือกอยู่) */
+reportMenu(async kind=>{
   if(!document.body.classList.contains('edit'))return;
   if(src==='loading')return toast('กำลังดึงข้อมูลล่าสุดจากชีต รอสักครู่แล้วกดอีกครั้ง');
-  const T=filtered(),live=src==='live',b=$('#exportBtn');if(!T.length)return toast('ไม่มีรายการให้ส่งออก');
-  b.disabled=true;
-  try{await exportPdf({file:'QMarket',title:'รายชื่อแหล่งผลิตและจำหน่ายสินค้า Q จังหวัดนครพนม',unit:'ราย',logo:'q-logo-clear.png',filter:[type,query.trim()&&`คำค้น "${query.trim()}"`].filter(Boolean).join(', '),
+  const T=filtered(),live=src==='live';if(!T.length)return toast('ไม่มีรายการให้ส่งออก');
+  try{await(kind==='xlsx'?exportXlsx:exportPdf)({file:'QMarket',title:'รายชื่อแหล่งผลิตและจำหน่ายสินค้า Q จังหวัดนครพนม',unit:'ราย',logo:'q-logo-clear.png',filter:[type,query.trim()&&`คำค้น "${query.trim()}"`].filter(Boolean).join(', '),
     note:'ที่มา: ชีต Q MARKET report'+(live?'':'  |  ใช้ข้อมูลสำรอง'),rows:T.map(r=>({name:r.name,amp:r.amp||'-',items:[['',r.products]],date:r.expiry}))});
-    toast(`สร้างรายงาน ${T.length} รายแล้ว`+(live?'':' (ใช้ข้อมูลสำรอง เพราะยังดึงข้อมูลล่าสุดจากชีตไม่ได้)'),live)}
+    toast(`สร้างรายงาน ${kind==='xlsx'?'Excel':'PDF'} ${T.length} รายแล้ว`+(live?'':' (ใช้ข้อมูลสำรอง เพราะยังดึงข้อมูลล่าสุดจากชีตไม่ได้)'),live)}
   catch(err){toast('สร้างรายงานไม่สำเร็จ: '+err.message)}
-  b.disabled=false};
+});
 
 function status(r){const d=pd(r.expiry);if(!d){r._days=null;return'ok'}const days=(d-today)/864e5;r._days=Math.round(days);return days<0?'exp':days<365?'near':'ok'}
 const ST={ok:['รับรองอยู่','var(--green)'],near:['เหลือไม่ถึง 1 ปี','var(--amber)'],exp:['หมดอายุ','var(--red)']};
