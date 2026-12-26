@@ -219,7 +219,7 @@ html{background:var(--bg)}body{background:none}
     </section>
   </div>
   <section class="card tablecard" id="all">
-    <div class="ch"><div><h2>รายชื่อแหล่งสินค้า Q ทั้งหมด</h2><p id="tSub"></p></div><button class="btn p addbtn" id="add2">+ เพิ่มรายการ</button></div>
+    <div class="ch"><div><h2>รายชื่อแหล่งสินค้า Q ทั้งหมด</h2><p id="tSub"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="exportBtn" type="button" style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>รายงาน PDF</button><button class="btn p addbtn" id="add2">+ เพิ่มรายการ</button></div></div>
     <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>ชื่อ</th><th>อำเภอ</th><th>สินค้า Q</th><th>มาตรฐาน</th><th>วันหมดอายุ</th><th>การตรวจ</th><th>สถานะ</th><th class="mg">จัดการ</th></tr></thead><tbody></tbody></table></div>
   </section>
   <details class="card check"><summary>ข้อมูลในชีตที่ควรตรวจ<span id="chkN"></span></summary><ul id="checks"></ul></details>
@@ -271,6 +271,7 @@ html{background:var(--bg)}body{background:none}
 <dialog id="dDel"><div class="dh"><h3>ลบรายการนี้?</h3></div><div class="db"><p id="delB" style="margin:0"></p><p class="err" id="delErr" role="alert"></p></div><div class="df"><button class="btn" data-close>ยกเลิก</button><button class="btn d" id="delOk">ลบรายการ</button></div></dialog>
 
 <script src="config.js"></script>
+<script src="export-pdf.js"></script>
 <script>
 /* ตั้งค่า: SHEET_ID คือรหัสชีต ส่วน APPS_SCRIPT_URL ใส่ URL /exec ของ Apps Script เพื่อเปิดการแก้ไขลงชีต */
 const SHEET_ID='1ZvJQ7uLlDVk48q052ED32Uml0npg5DMxsAWqpGDKqgY';
@@ -362,6 +363,16 @@ async function load(){const seq=++loadSeq;src='loading';showSrc();$('#loadbar').
   for(const[name,fn]of tries){try{const values=await fn();if(seq!==loadSeq)return;useValues(values,name);break}catch(e){console.warn(name,e)}}
   if(seq!==loadSeq)return;$('#loadbar').classList.remove('on');showSrc();render()}
 document.addEventListener('click',e=>{if(e.target.id==='reload')load()});
+/* รายงาน PDF: ชื่อร้าน อำเภอ สินค้า วันที่หมดอายุ (ตามตัวกรองที่เลือกอยู่) */
+$('#exportBtn').onclick=async()=>{
+  if(src==='loading')return toast('กำลังดึงข้อมูลล่าสุดจากชีต รอสักครู่แล้วกดอีกครั้ง');
+  const T=filtered(),live=src==='live',b=$('#exportBtn');if(!T.length)return toast('ไม่มีรายการให้ส่งออก');
+  b.disabled=true;
+  try{await exportPdf({file:'QMarket',title:'รายชื่อแหล่งผลิตและจำหน่ายสินค้า Q จังหวัดนครพนม',unit:'ราย',logo:'q-logo-clear.png',filter:[type,query.trim()&&`คำค้น "${query.trim()}"`].filter(Boolean).join(', '),
+    note:'ที่มา: ชีต Q MARKET report'+(live?'':'  |  ใช้ข้อมูลสำรอง'),rows:T.map(r=>({name:r.name,amp:r.amp||'-',items:[['',r.products]],date:r.expiry}))});
+    toast(`สร้างรายงาน ${T.length} รายแล้ว`+(live?'':' (ใช้ข้อมูลสำรอง เพราะยังดึงข้อมูลล่าสุดจากชีตไม่ได้)'),live)}
+  catch(err){toast('สร้างรายงานไม่สำเร็จ: '+err.message)}
+  b.disabled=false};
 
 function status(r){const d=pd(r.expiry);if(!d){r._days=null;return'ok'}const days=(d-today)/864e5;r._days=Math.round(days);return days<0?'exp':days<365?'near':'ok'}
 const ST={ok:['รับรองอยู่','var(--green)'],near:['เหลือไม่ถึง 1 ปี','var(--amber)'],exp:['หมดอายุ','var(--red)']};
@@ -582,7 +593,7 @@ $('#fEdit').addEventListener('submit',async e=>{e.preventDefault();
     else{const r=rows.find(x=>x.id===id);if(r){Object.assign(r,{name:rec.name,addr:rec.addr,phone:rec.phone,source:rec.source,type:rec.type,std:rec.std,agency:rec.agency,cert:rec.cert,certDate:rec.certDate,expiry:rec.expiry,products:rec.products,lat:noLoc?0:lat,lon:noLoc?0:lon,amp:ampOf(rec.addr,lat,lon),geoAmp:geoAmp(lat,lon)});render()}
       load().then(check)}
   }catch(err){$('#eErr').textContent=err.message||'บันทึกไม่สำเร็จ'}finally{b.disabled=false}});
-function toast(m){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','alert');document.body.appendChild(el)}el.textContent=m;el.className='on';clearTimeout(el._t);el._t=setTimeout(()=>el.className='',9000)}
+function toast(m,ok){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','alert');document.body.appendChild(el)}el.textContent=m;el.style.background=ok?'#17796a':'';el.className='on';clearTimeout(el._t);el._t=setTimeout(()=>el.className='',9000)}
 let delId=null;
 function askDel(id){delId=id;const r=rows.find(x=>x.id===id);$('#delB').textContent=r?r.name:'';$('#delErr').textContent='';$('#dDel').showModal()}
 $('#delOk').onclick=async()=>{$('#delErr').textContent='กำลังลบจากชีต';try{const res=await post({action:'delete',id:delId});$('#dDel').close();if(res.values){++loadSeq;useValues(res.values,'script');showSrc();render()}else load()}catch(err){$('#delErr').textContent=err.message||'ลบไม่สำเร็จ'}};
