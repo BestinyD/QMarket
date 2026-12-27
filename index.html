@@ -186,6 +186,7 @@ html{background:var(--bg)}body{background:none}
     <div><b>สินค้า Q นครพนม</b><small>แหล่งสินค้าเกษตรปลอดภัย</small></div>
   </div>
   <div class="navh">หลัก</div>
+  <a class="nav" href="https://bestinyd.github.io/MoacNPM/"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg>หน้าแรกกลุ่มยุทธศาสตร์</a>
   <a class="nav on" href="#top" id="navMap"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>แผนที่แหล่งสินค้า Q</a>
   <a class="nav" href="#all" id="navAll"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M10 20v-6h4v6"/></svg>รายชื่อทั้งหมด<span class="n" id="navCount"></span></a>
   <div class="navh">อำเภอ</div>
@@ -202,7 +203,7 @@ html{background:var(--bg)}body{background:none}
   <button class="ib" id="fsBtn" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </header>
 <main id="top">
-  <div class="crumb">สินค้า Q › จังหวัดนครพนม</div>
+  <div class="crumb"><a href="https://bestinyd.github.io/MoacNPM/" style="display:inline-block;padding:8px 0;color:inherit">หน้าแรก</a> › สินค้า Q › จังหวัดนครพนม</div>
   <h1>แผนที่แหล่งผลิตและจำหน่ายสินค้า Q จังหวัดนครพนม</h1>
   <p class="src" id="src" role="status" hidden></p>
   <div class="editbar" role="status"><b>โหมดแก้ไข</b><span>การเพิ่ม แก้ หรือลบจะบันทึกลงชีตทันที</span><span class="sp"></span><button class="btn" id="disconnect">ยกเลิกการเชื่อมต่อ Apps Script</button><button class="btn" id="exitEdit">ออกจากโหมดแก้ไข</button></div>
@@ -607,7 +608,9 @@ function askDel(id){delId=id;const r=rows.find(x=>x.id===id);$('#delB').textCont
 $('#delOk').onclick=async()=>{$('#delErr').textContent='กำลังลบจากชีต';try{const res=await post({action:'delete',id:delId});$('#dDel').close();if(res.values){++loadSeq;useValues(res.values,'script');showSrc();render()}else load()}catch(err){$('#delErr').textContent=err.message||'ลบไม่สำเร็จ'}};
 
 addEventListener('claude:export',e=>e.detail.setRows('#tbl',filtered().map(r=>({'ลำดับที่':r.id,'ชื่อ':r.name,'ที่อยู่':r.addr,'อำเภอ':r.amp,'เบอร์โทร':r.phone,'ประเภท':r.type,'มาตรฐาน':r.std,'หน่วยรับรอง':r.agency,'สินค้า Q':r.products.join(', '),'วันหมดอายุ':thd(r.expiry),'การตรวจ':r.cert,'สถานะ':ST[status(r)][0],'ละติจูด':r.lat,'ลองจิจูด':r.lon}))));
-render();load();
+/* เปิดจากช่องค้นหารวม: #id=<ลำดับที่> */
+const openHash=()=>{const m=location.hash.match(/^#id=(\d+)$/);if(m)view(+m[1])};
+render();load().then(openHash);addEventListener('hashchange',openHash);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
